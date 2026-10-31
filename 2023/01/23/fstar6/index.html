@@ -9,7 +9,7 @@
     <meta name="description" content="官网 写在前面F* 目前只在 Emacs 有功能全面的编辑器插件， 但可惜本人太菜，只会用 Vim，因此只能在线写码。 State Monad可以理解为封装后的计算，接受初始状态，返回计算结果和后状态。 1let st a &#x3D; int -&gt; a &amp; int  read 是一个计算，不改变状态，返回的结果是状态本身。 123let read  : st int  &#x3D; fun s -&amp;g">
 <meta property="og:type" content="article">
 <meta property="og:title" content="FStar 官方习题 A First Model of Computational Effects">
-<meta property="og:url" content="https://blog.5eqn.top/2023/01/23/fstar6/index.html">
+<meta property="og:url" content="https://5eqn.vercel.app/2023/01/23/fstar6/index.html">
 <meta property="og:site_name" content="5eqn 的博客">
 <meta property="og:description" content="官网 写在前面F* 目前只在 Emacs 有功能全面的编辑器插件， 但可惜本人太菜，只会用 Vim，因此只能在线写码。 State Monad可以理解为封装后的计算，接受初始状态，返回计算结果和后状态。 1let st a &#x3D; int -&gt; a &amp; int  read 是一个计算，不改变状态，返回的结果是状态本身。 123let read  : st int  &#x3D; fun s -&amp;g">
 <meta property="og:locale" content="zh_CN">
@@ -115,17 +115,17 @@
     <br/>
     <div id="share" style="display: none">
       <ul>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://blog.5eqn.top/2023/01/23/fstar6/"><i class="fab fa-facebook " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://blog.5eqn.top/2023/01/23/fstar6/&text=FStar 官方习题 A First Model of Computational Effects"><i class="fab fa-twitter " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://blog.5eqn.top/2023/01/23/fstar6/&title=FStar 官方习题 A First Model of Computational Effects"><i class="fab fa-linkedin " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://blog.5eqn.top/2023/01/23/fstar6/&is_video=false&description=FStar 官方习题 A First Model of Computational Effects"><i class="fab fa-pinterest " aria-hidden="true"></i></a></li>
-  <li><a class="icon" href="mailto:?subject=FStar 官方习题 A First Model of Computational Effects&body=Check out this article: https://blog.5eqn.top/2023/01/23/fstar6/"><i class="fa-solid fa-envelope " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://blog.5eqn.top/2023/01/23/fstar6/&title=FStar 官方习题 A First Model of Computational Effects"><i class="fab fa-get-pocket " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://blog.5eqn.top/2023/01/23/fstar6/&title=FStar 官方习题 A First Model of Computational Effects"><i class="fab fa-reddit " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://blog.5eqn.top/2023/01/23/fstar6/&title=FStar 官方习题 A First Model of Computational Effects"><i class="fab fa-stumbleupon " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://blog.5eqn.top/2023/01/23/fstar6/&title=FStar 官方习题 A First Model of Computational Effects"><i class="fab fa-digg " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://blog.5eqn.top/2023/01/23/fstar6/&name=FStar 官方习题 A First Model of Computational Effects&description="><i class="fab fa-tumblr " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://news.ycombinator.com/submitlink?u=https://blog.5eqn.top/2023/01/23/fstar6/&t=FStar 官方习题 A First Model of Computational Effects"><i class="fab fa-hacker-news " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://5eqn.vercel.app/2023/01/23/fstar6/"><i class="fab fa-facebook " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://5eqn.vercel.app/2023/01/23/fstar6/&text=FStar 官方习题 A First Model of Computational Effects"><i class="fab fa-twitter " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://5eqn.vercel.app/2023/01/23/fstar6/&title=FStar 官方习题 A First Model of Computational Effects"><i class="fab fa-linkedin " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://5eqn.vercel.app/2023/01/23/fstar6/&is_video=false&description=FStar 官方习题 A First Model of Computational Effects"><i class="fab fa-pinterest " aria-hidden="true"></i></a></li>
+  <li><a class="icon" href="mailto:?subject=FStar 官方习题 A First Model of Computational Effects&body=Check out this article: https://5eqn.vercel.app/2023/01/23/fstar6/"><i class="fa-solid fa-envelope " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://5eqn.vercel.app/2023/01/23/fstar6/&title=FStar 官方习题 A First Model of Computational Effects"><i class="fab fa-get-pocket " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://5eqn.vercel.app/2023/01/23/fstar6/&title=FStar 官方习题 A First Model of Computational Effects"><i class="fab fa-reddit " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://5eqn.vercel.app/2023/01/23/fstar6/&title=FStar 官方习题 A First Model of Computational Effects"><i class="fab fa-stumbleupon " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://5eqn.vercel.app/2023/01/23/fstar6/&title=FStar 官方习题 A First Model of Computational Effects"><i class="fab fa-digg " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://5eqn.vercel.app/2023/01/23/fstar6/&name=FStar 官方习题 A First Model of Computational Effects&description="><i class="fab fa-tumblr " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://news.ycombinator.com/submitlink?u=https://5eqn.vercel.app/2023/01/23/fstar6/&t=FStar 官方习题 A First Model of Computational Effects"><i class="fab fa-hacker-news " aria-hidden="true"></i></a></li>
 </ul>
 
     </div>
@@ -342,17 +342,17 @@
 
     <div id="share-footer" style="display: none">
       <ul>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://blog.5eqn.top/2023/01/23/fstar6/"><i class="fab fa-facebook fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://blog.5eqn.top/2023/01/23/fstar6/&text=FStar 官方习题 A First Model of Computational Effects"><i class="fab fa-twitter fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://blog.5eqn.top/2023/01/23/fstar6/&title=FStar 官方习题 A First Model of Computational Effects"><i class="fab fa-linkedin fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://blog.5eqn.top/2023/01/23/fstar6/&is_video=false&description=FStar 官方习题 A First Model of Computational Effects"><i class="fab fa-pinterest fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" href="mailto:?subject=FStar 官方习题 A First Model of Computational Effects&body=Check out this article: https://blog.5eqn.top/2023/01/23/fstar6/"><i class="fa-solid fa-envelope fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://blog.5eqn.top/2023/01/23/fstar6/&title=FStar 官方习题 A First Model of Computational Effects"><i class="fab fa-get-pocket fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://blog.5eqn.top/2023/01/23/fstar6/&title=FStar 官方习题 A First Model of Computational Effects"><i class="fab fa-reddit fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://blog.5eqn.top/2023/01/23/fstar6/&title=FStar 官方习题 A First Model of Computational Effects"><i class="fab fa-stumbleupon fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://blog.5eqn.top/2023/01/23/fstar6/&title=FStar 官方习题 A First Model of Computational Effects"><i class="fab fa-digg fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://blog.5eqn.top/2023/01/23/fstar6/&name=FStar 官方习题 A First Model of Computational Effects&description="><i class="fab fa-tumblr fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://news.ycombinator.com/submitlink?u=https://blog.5eqn.top/2023/01/23/fstar6/&t=FStar 官方习题 A First Model of Computational Effects"><i class="fab fa-hacker-news fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://5eqn.vercel.app/2023/01/23/fstar6/"><i class="fab fa-facebook fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://5eqn.vercel.app/2023/01/23/fstar6/&text=FStar 官方习题 A First Model of Computational Effects"><i class="fab fa-twitter fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://5eqn.vercel.app/2023/01/23/fstar6/&title=FStar 官方习题 A First Model of Computational Effects"><i class="fab fa-linkedin fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://5eqn.vercel.app/2023/01/23/fstar6/&is_video=false&description=FStar 官方习题 A First Model of Computational Effects"><i class="fab fa-pinterest fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" href="mailto:?subject=FStar 官方习题 A First Model of Computational Effects&body=Check out this article: https://5eqn.vercel.app/2023/01/23/fstar6/"><i class="fa-solid fa-envelope fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://5eqn.vercel.app/2023/01/23/fstar6/&title=FStar 官方习题 A First Model of Computational Effects"><i class="fab fa-get-pocket fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://5eqn.vercel.app/2023/01/23/fstar6/&title=FStar 官方习题 A First Model of Computational Effects"><i class="fab fa-reddit fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://5eqn.vercel.app/2023/01/23/fstar6/&title=FStar 官方习题 A First Model of Computational Effects"><i class="fab fa-stumbleupon fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://5eqn.vercel.app/2023/01/23/fstar6/&title=FStar 官方习题 A First Model of Computational Effects"><i class="fab fa-digg fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://5eqn.vercel.app/2023/01/23/fstar6/&name=FStar 官方习题 A First Model of Computational Effects&description="><i class="fab fa-tumblr fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://news.ycombinator.com/submitlink?u=https://5eqn.vercel.app/2023/01/23/fstar6/&t=FStar 官方习题 A First Model of Computational Effects"><i class="fab fa-hacker-news fa-lg" aria-hidden="true"></i></a></li>
 </ul>
 
     </div>

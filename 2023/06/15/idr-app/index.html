@@ -9,7 +9,7 @@
     <meta name="description" content="Control.App 是 Idris2 用来对一个「应用」和外部世界交互特性建模的类型，和 IO 类似，但是支持和错误处理、State Monad 之类的东西绑定。 Has 类型Has 类型的定义如下： 12345public export0 Has : List (a -&gt; Type) -&gt; a -&gt; TypeHas [] es &#x3D; ()Has [e] es &#x3D; e esHa">
 <meta property="og:type" content="article">
 <meta property="og:title" content="分析 Idris2 中 Control.App 的动机">
-<meta property="og:url" content="https://blog.5eqn.top/2023/06/15/idr-app/index.html">
+<meta property="og:url" content="https://5eqn.vercel.app/2023/06/15/idr-app/index.html">
 <meta property="og:site_name" content="5eqn 的博客">
 <meta property="og:description" content="Control.App 是 Idris2 用来对一个「应用」和外部世界交互特性建模的类型，和 IO 类似，但是支持和错误处理、State Monad 之类的东西绑定。 Has 类型Has 类型的定义如下： 12345public export0 Has : List (a -&gt; Type) -&gt; a -&gt; TypeHas [] es &#x3D; ()Has [e] es &#x3D; e esHa">
 <meta property="og:locale" content="zh_CN">
@@ -115,17 +115,17 @@
     <br/>
     <div id="share" style="display: none">
       <ul>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://blog.5eqn.top/2023/06/15/idr-app/"><i class="fab fa-facebook " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://blog.5eqn.top/2023/06/15/idr-app/&text=分析 Idris2 中 Control.App 的动机"><i class="fab fa-twitter " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://blog.5eqn.top/2023/06/15/idr-app/&title=分析 Idris2 中 Control.App 的动机"><i class="fab fa-linkedin " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://blog.5eqn.top/2023/06/15/idr-app/&is_video=false&description=分析 Idris2 中 Control.App 的动机"><i class="fab fa-pinterest " aria-hidden="true"></i></a></li>
-  <li><a class="icon" href="mailto:?subject=分析 Idris2 中 Control.App 的动机&body=Check out this article: https://blog.5eqn.top/2023/06/15/idr-app/"><i class="fa-solid fa-envelope " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://blog.5eqn.top/2023/06/15/idr-app/&title=分析 Idris2 中 Control.App 的动机"><i class="fab fa-get-pocket " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://blog.5eqn.top/2023/06/15/idr-app/&title=分析 Idris2 中 Control.App 的动机"><i class="fab fa-reddit " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://blog.5eqn.top/2023/06/15/idr-app/&title=分析 Idris2 中 Control.App 的动机"><i class="fab fa-stumbleupon " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://blog.5eqn.top/2023/06/15/idr-app/&title=分析 Idris2 中 Control.App 的动机"><i class="fab fa-digg " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://blog.5eqn.top/2023/06/15/idr-app/&name=分析 Idris2 中 Control.App 的动机&description="><i class="fab fa-tumblr " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://news.ycombinator.com/submitlink?u=https://blog.5eqn.top/2023/06/15/idr-app/&t=分析 Idris2 中 Control.App 的动机"><i class="fab fa-hacker-news " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://5eqn.vercel.app/2023/06/15/idr-app/"><i class="fab fa-facebook " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://5eqn.vercel.app/2023/06/15/idr-app/&text=分析 Idris2 中 Control.App 的动机"><i class="fab fa-twitter " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://5eqn.vercel.app/2023/06/15/idr-app/&title=分析 Idris2 中 Control.App 的动机"><i class="fab fa-linkedin " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://5eqn.vercel.app/2023/06/15/idr-app/&is_video=false&description=分析 Idris2 中 Control.App 的动机"><i class="fab fa-pinterest " aria-hidden="true"></i></a></li>
+  <li><a class="icon" href="mailto:?subject=分析 Idris2 中 Control.App 的动机&body=Check out this article: https://5eqn.vercel.app/2023/06/15/idr-app/"><i class="fa-solid fa-envelope " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://5eqn.vercel.app/2023/06/15/idr-app/&title=分析 Idris2 中 Control.App 的动机"><i class="fab fa-get-pocket " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://5eqn.vercel.app/2023/06/15/idr-app/&title=分析 Idris2 中 Control.App 的动机"><i class="fab fa-reddit " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://5eqn.vercel.app/2023/06/15/idr-app/&title=分析 Idris2 中 Control.App 的动机"><i class="fab fa-stumbleupon " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://5eqn.vercel.app/2023/06/15/idr-app/&title=分析 Idris2 中 Control.App 的动机"><i class="fab fa-digg " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://5eqn.vercel.app/2023/06/15/idr-app/&name=分析 Idris2 中 Control.App 的动机&description="><i class="fab fa-tumblr " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://news.ycombinator.com/submitlink?u=https://5eqn.vercel.app/2023/06/15/idr-app/&t=分析 Idris2 中 Control.App 的动机"><i class="fab fa-hacker-news " aria-hidden="true"></i></a></li>
 </ul>
 
     </div>
@@ -249,17 +249,17 @@
 
     <div id="share-footer" style="display: none">
       <ul>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://blog.5eqn.top/2023/06/15/idr-app/"><i class="fab fa-facebook fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://blog.5eqn.top/2023/06/15/idr-app/&text=分析 Idris2 中 Control.App 的动机"><i class="fab fa-twitter fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://blog.5eqn.top/2023/06/15/idr-app/&title=分析 Idris2 中 Control.App 的动机"><i class="fab fa-linkedin fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://blog.5eqn.top/2023/06/15/idr-app/&is_video=false&description=分析 Idris2 中 Control.App 的动机"><i class="fab fa-pinterest fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" href="mailto:?subject=分析 Idris2 中 Control.App 的动机&body=Check out this article: https://blog.5eqn.top/2023/06/15/idr-app/"><i class="fa-solid fa-envelope fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://blog.5eqn.top/2023/06/15/idr-app/&title=分析 Idris2 中 Control.App 的动机"><i class="fab fa-get-pocket fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://blog.5eqn.top/2023/06/15/idr-app/&title=分析 Idris2 中 Control.App 的动机"><i class="fab fa-reddit fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://blog.5eqn.top/2023/06/15/idr-app/&title=分析 Idris2 中 Control.App 的动机"><i class="fab fa-stumbleupon fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://blog.5eqn.top/2023/06/15/idr-app/&title=分析 Idris2 中 Control.App 的动机"><i class="fab fa-digg fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://blog.5eqn.top/2023/06/15/idr-app/&name=分析 Idris2 中 Control.App 的动机&description="><i class="fab fa-tumblr fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://news.ycombinator.com/submitlink?u=https://blog.5eqn.top/2023/06/15/idr-app/&t=分析 Idris2 中 Control.App 的动机"><i class="fab fa-hacker-news fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://5eqn.vercel.app/2023/06/15/idr-app/"><i class="fab fa-facebook fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://5eqn.vercel.app/2023/06/15/idr-app/&text=分析 Idris2 中 Control.App 的动机"><i class="fab fa-twitter fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://5eqn.vercel.app/2023/06/15/idr-app/&title=分析 Idris2 中 Control.App 的动机"><i class="fab fa-linkedin fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://5eqn.vercel.app/2023/06/15/idr-app/&is_video=false&description=分析 Idris2 中 Control.App 的动机"><i class="fab fa-pinterest fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" href="mailto:?subject=分析 Idris2 中 Control.App 的动机&body=Check out this article: https://5eqn.vercel.app/2023/06/15/idr-app/"><i class="fa-solid fa-envelope fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://5eqn.vercel.app/2023/06/15/idr-app/&title=分析 Idris2 中 Control.App 的动机"><i class="fab fa-get-pocket fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://5eqn.vercel.app/2023/06/15/idr-app/&title=分析 Idris2 中 Control.App 的动机"><i class="fab fa-reddit fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://5eqn.vercel.app/2023/06/15/idr-app/&title=分析 Idris2 中 Control.App 的动机"><i class="fab fa-stumbleupon fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://5eqn.vercel.app/2023/06/15/idr-app/&title=分析 Idris2 中 Control.App 的动机"><i class="fab fa-digg fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://5eqn.vercel.app/2023/06/15/idr-app/&name=分析 Idris2 中 Control.App 的动机&description="><i class="fab fa-tumblr fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://news.ycombinator.com/submitlink?u=https://5eqn.vercel.app/2023/06/15/idr-app/&t=分析 Idris2 中 Control.App 的动机"><i class="fab fa-hacker-news fa-lg" aria-hidden="true"></i></a></li>
 </ul>
 
     </div>

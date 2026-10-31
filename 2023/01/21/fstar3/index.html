@@ -9,7 +9,7 @@
     <meta name="description" content="可参考 官网。 内容可以将类型的一些属性作为类型的编号，这样在递归定义类型时就可以将属性直接计算出来。 例如，以下是定长数组的定义： 123type vec (a:Type) : nat -&gt; Type &#x3D;  | Nil : vec a 0  | Cons : #n:nat -&gt; hd:a -&gt; tl:vec a n -&gt; vec a (n + 1)  规定只能用长度为 n">
 <meta property="og:type" content="article">
 <meta property="og:title" content="FStar 官方习题 Pt.3 Length-indexed Lists">
-<meta property="og:url" content="https://blog.5eqn.top/2023/01/21/fstar3/index.html">
+<meta property="og:url" content="https://5eqn.vercel.app/2023/01/21/fstar3/index.html">
 <meta property="og:site_name" content="5eqn 的博客">
 <meta property="og:description" content="可参考 官网。 内容可以将类型的一些属性作为类型的编号，这样在递归定义类型时就可以将属性直接计算出来。 例如，以下是定长数组的定义： 123type vec (a:Type) : nat -&gt; Type &#x3D;  | Nil : vec a 0  | Cons : #n:nat -&gt; hd:a -&gt; tl:vec a n -&gt; vec a (n + 1)  规定只能用长度为 n">
 <meta property="og:locale" content="zh_CN">
@@ -115,17 +115,17 @@
     <br/>
     <div id="share" style="display: none">
       <ul>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://blog.5eqn.top/2023/01/21/fstar3/"><i class="fab fa-facebook " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://blog.5eqn.top/2023/01/21/fstar3/&text=FStar 官方习题 Pt.3 Length-indexed Lists"><i class="fab fa-twitter " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://blog.5eqn.top/2023/01/21/fstar3/&title=FStar 官方习题 Pt.3 Length-indexed Lists"><i class="fab fa-linkedin " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://blog.5eqn.top/2023/01/21/fstar3/&is_video=false&description=FStar 官方习题 Pt.3 Length-indexed Lists"><i class="fab fa-pinterest " aria-hidden="true"></i></a></li>
-  <li><a class="icon" href="mailto:?subject=FStar 官方习题 Pt.3 Length-indexed Lists&body=Check out this article: https://blog.5eqn.top/2023/01/21/fstar3/"><i class="fa-solid fa-envelope " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://blog.5eqn.top/2023/01/21/fstar3/&title=FStar 官方习题 Pt.3 Length-indexed Lists"><i class="fab fa-get-pocket " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://blog.5eqn.top/2023/01/21/fstar3/&title=FStar 官方习题 Pt.3 Length-indexed Lists"><i class="fab fa-reddit " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://blog.5eqn.top/2023/01/21/fstar3/&title=FStar 官方习题 Pt.3 Length-indexed Lists"><i class="fab fa-stumbleupon " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://blog.5eqn.top/2023/01/21/fstar3/&title=FStar 官方习题 Pt.3 Length-indexed Lists"><i class="fab fa-digg " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://blog.5eqn.top/2023/01/21/fstar3/&name=FStar 官方习题 Pt.3 Length-indexed Lists&description="><i class="fab fa-tumblr " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://news.ycombinator.com/submitlink?u=https://blog.5eqn.top/2023/01/21/fstar3/&t=FStar 官方习题 Pt.3 Length-indexed Lists"><i class="fab fa-hacker-news " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://5eqn.vercel.app/2023/01/21/fstar3/"><i class="fab fa-facebook " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://5eqn.vercel.app/2023/01/21/fstar3/&text=FStar 官方习题 Pt.3 Length-indexed Lists"><i class="fab fa-twitter " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://5eqn.vercel.app/2023/01/21/fstar3/&title=FStar 官方习题 Pt.3 Length-indexed Lists"><i class="fab fa-linkedin " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://5eqn.vercel.app/2023/01/21/fstar3/&is_video=false&description=FStar 官方习题 Pt.3 Length-indexed Lists"><i class="fab fa-pinterest " aria-hidden="true"></i></a></li>
+  <li><a class="icon" href="mailto:?subject=FStar 官方习题 Pt.3 Length-indexed Lists&body=Check out this article: https://5eqn.vercel.app/2023/01/21/fstar3/"><i class="fa-solid fa-envelope " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://5eqn.vercel.app/2023/01/21/fstar3/&title=FStar 官方习题 Pt.3 Length-indexed Lists"><i class="fab fa-get-pocket " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://5eqn.vercel.app/2023/01/21/fstar3/&title=FStar 官方习题 Pt.3 Length-indexed Lists"><i class="fab fa-reddit " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://5eqn.vercel.app/2023/01/21/fstar3/&title=FStar 官方习题 Pt.3 Length-indexed Lists"><i class="fab fa-stumbleupon " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://5eqn.vercel.app/2023/01/21/fstar3/&title=FStar 官方习题 Pt.3 Length-indexed Lists"><i class="fab fa-digg " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://5eqn.vercel.app/2023/01/21/fstar3/&name=FStar 官方习题 Pt.3 Length-indexed Lists&description="><i class="fab fa-tumblr " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://news.ycombinator.com/submitlink?u=https://5eqn.vercel.app/2023/01/21/fstar3/&t=FStar 官方习题 Pt.3 Length-indexed Lists"><i class="fab fa-hacker-news " aria-hidden="true"></i></a></li>
 </ul>
 
     </div>
@@ -239,17 +239,17 @@
 
     <div id="share-footer" style="display: none">
       <ul>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://blog.5eqn.top/2023/01/21/fstar3/"><i class="fab fa-facebook fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://blog.5eqn.top/2023/01/21/fstar3/&text=FStar 官方习题 Pt.3 Length-indexed Lists"><i class="fab fa-twitter fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://blog.5eqn.top/2023/01/21/fstar3/&title=FStar 官方习题 Pt.3 Length-indexed Lists"><i class="fab fa-linkedin fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://blog.5eqn.top/2023/01/21/fstar3/&is_video=false&description=FStar 官方习题 Pt.3 Length-indexed Lists"><i class="fab fa-pinterest fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" href="mailto:?subject=FStar 官方习题 Pt.3 Length-indexed Lists&body=Check out this article: https://blog.5eqn.top/2023/01/21/fstar3/"><i class="fa-solid fa-envelope fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://blog.5eqn.top/2023/01/21/fstar3/&title=FStar 官方习题 Pt.3 Length-indexed Lists"><i class="fab fa-get-pocket fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://blog.5eqn.top/2023/01/21/fstar3/&title=FStar 官方习题 Pt.3 Length-indexed Lists"><i class="fab fa-reddit fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://blog.5eqn.top/2023/01/21/fstar3/&title=FStar 官方习题 Pt.3 Length-indexed Lists"><i class="fab fa-stumbleupon fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://blog.5eqn.top/2023/01/21/fstar3/&title=FStar 官方习题 Pt.3 Length-indexed Lists"><i class="fab fa-digg fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://blog.5eqn.top/2023/01/21/fstar3/&name=FStar 官方习题 Pt.3 Length-indexed Lists&description="><i class="fab fa-tumblr fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://news.ycombinator.com/submitlink?u=https://blog.5eqn.top/2023/01/21/fstar3/&t=FStar 官方习题 Pt.3 Length-indexed Lists"><i class="fab fa-hacker-news fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://5eqn.vercel.app/2023/01/21/fstar3/"><i class="fab fa-facebook fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://5eqn.vercel.app/2023/01/21/fstar3/&text=FStar 官方习题 Pt.3 Length-indexed Lists"><i class="fab fa-twitter fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://5eqn.vercel.app/2023/01/21/fstar3/&title=FStar 官方习题 Pt.3 Length-indexed Lists"><i class="fab fa-linkedin fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://5eqn.vercel.app/2023/01/21/fstar3/&is_video=false&description=FStar 官方习题 Pt.3 Length-indexed Lists"><i class="fab fa-pinterest fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" href="mailto:?subject=FStar 官方习题 Pt.3 Length-indexed Lists&body=Check out this article: https://5eqn.vercel.app/2023/01/21/fstar3/"><i class="fa-solid fa-envelope fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://5eqn.vercel.app/2023/01/21/fstar3/&title=FStar 官方习题 Pt.3 Length-indexed Lists"><i class="fab fa-get-pocket fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://5eqn.vercel.app/2023/01/21/fstar3/&title=FStar 官方习题 Pt.3 Length-indexed Lists"><i class="fab fa-reddit fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://5eqn.vercel.app/2023/01/21/fstar3/&title=FStar 官方习题 Pt.3 Length-indexed Lists"><i class="fab fa-stumbleupon fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://5eqn.vercel.app/2023/01/21/fstar3/&title=FStar 官方习题 Pt.3 Length-indexed Lists"><i class="fab fa-digg fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://5eqn.vercel.app/2023/01/21/fstar3/&name=FStar 官方习题 Pt.3 Length-indexed Lists&description="><i class="fab fa-tumblr fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://news.ycombinator.com/submitlink?u=https://5eqn.vercel.app/2023/01/21/fstar3/&t=FStar 官方习题 Pt.3 Length-indexed Lists"><i class="fab fa-hacker-news fa-lg" aria-hidden="true"></i></a></li>
 </ul>
 
     </div>

@@ -9,7 +9,7 @@
     <meta name="description" content="在上期博客中，我演示了我的 info-gap 信息收集助理，但实际运行性能较差（1 小时才能获得 18 条候选，其中只有 5 篇真正符合要求）。在查看 AI 对话日志后，我发现我所运行的 LLaMA3-8b 模型把握不住 Instructor 库所强制的 JSON 格式的输出，因此我尝试 手动设计所有的提示，想看看性能会发生什么变化。没想到…… 性能展示题目和上次一样，依然是寻找一篇为大模型设计专">
 <meta property="og:type" content="article">
 <meta property="og:title" content="手工提示工程，让我的 AI 信息收集助理变强 10 倍">
-<meta property="og:url" content="https://blog.5eqn.top/2024/05/14/info-gap-v2/index.html">
+<meta property="og:url" content="https://5eqn.vercel.app/2024/05/14/info-gap-v2/index.html">
 <meta property="og:site_name" content="5eqn 的博客">
 <meta property="og:description" content="在上期博客中，我演示了我的 info-gap 信息收集助理，但实际运行性能较差（1 小时才能获得 18 条候选，其中只有 5 篇真正符合要求）。在查看 AI 对话日志后，我发现我所运行的 LLaMA3-8b 模型把握不住 Instructor 库所强制的 JSON 格式的输出，因此我尝试 手动设计所有的提示，想看看性能会发生什么变化。没想到…… 性能展示题目和上次一样，依然是寻找一篇为大模型设计专">
 <meta property="og:locale" content="zh_CN">
@@ -117,17 +117,17 @@
     <br/>
     <div id="share" style="display: none">
       <ul>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://blog.5eqn.top/2024/05/14/info-gap-v2/"><i class="fab fa-facebook " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://blog.5eqn.top/2024/05/14/info-gap-v2/&text=手工提示工程，让我的 AI 信息收集助理变强 10 倍"><i class="fab fa-twitter " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://blog.5eqn.top/2024/05/14/info-gap-v2/&title=手工提示工程，让我的 AI 信息收集助理变强 10 倍"><i class="fab fa-linkedin " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://blog.5eqn.top/2024/05/14/info-gap-v2/&is_video=false&description=手工提示工程，让我的 AI 信息收集助理变强 10 倍"><i class="fab fa-pinterest " aria-hidden="true"></i></a></li>
-  <li><a class="icon" href="mailto:?subject=手工提示工程，让我的 AI 信息收集助理变强 10 倍&body=Check out this article: https://blog.5eqn.top/2024/05/14/info-gap-v2/"><i class="fa-solid fa-envelope " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://blog.5eqn.top/2024/05/14/info-gap-v2/&title=手工提示工程，让我的 AI 信息收集助理变强 10 倍"><i class="fab fa-get-pocket " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://blog.5eqn.top/2024/05/14/info-gap-v2/&title=手工提示工程，让我的 AI 信息收集助理变强 10 倍"><i class="fab fa-reddit " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://blog.5eqn.top/2024/05/14/info-gap-v2/&title=手工提示工程，让我的 AI 信息收集助理变强 10 倍"><i class="fab fa-stumbleupon " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://blog.5eqn.top/2024/05/14/info-gap-v2/&title=手工提示工程，让我的 AI 信息收集助理变强 10 倍"><i class="fab fa-digg " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://blog.5eqn.top/2024/05/14/info-gap-v2/&name=手工提示工程，让我的 AI 信息收集助理变强 10 倍&description="><i class="fab fa-tumblr " aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://news.ycombinator.com/submitlink?u=https://blog.5eqn.top/2024/05/14/info-gap-v2/&t=手工提示工程，让我的 AI 信息收集助理变强 10 倍"><i class="fab fa-hacker-news " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://5eqn.vercel.app/2024/05/14/info-gap-v2/"><i class="fab fa-facebook " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://5eqn.vercel.app/2024/05/14/info-gap-v2/&text=手工提示工程，让我的 AI 信息收集助理变强 10 倍"><i class="fab fa-twitter " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://5eqn.vercel.app/2024/05/14/info-gap-v2/&title=手工提示工程，让我的 AI 信息收集助理变强 10 倍"><i class="fab fa-linkedin " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://5eqn.vercel.app/2024/05/14/info-gap-v2/&is_video=false&description=手工提示工程，让我的 AI 信息收集助理变强 10 倍"><i class="fab fa-pinterest " aria-hidden="true"></i></a></li>
+  <li><a class="icon" href="mailto:?subject=手工提示工程，让我的 AI 信息收集助理变强 10 倍&body=Check out this article: https://5eqn.vercel.app/2024/05/14/info-gap-v2/"><i class="fa-solid fa-envelope " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://5eqn.vercel.app/2024/05/14/info-gap-v2/&title=手工提示工程，让我的 AI 信息收集助理变强 10 倍"><i class="fab fa-get-pocket " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://5eqn.vercel.app/2024/05/14/info-gap-v2/&title=手工提示工程，让我的 AI 信息收集助理变强 10 倍"><i class="fab fa-reddit " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://5eqn.vercel.app/2024/05/14/info-gap-v2/&title=手工提示工程，让我的 AI 信息收集助理变强 10 倍"><i class="fab fa-stumbleupon " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://5eqn.vercel.app/2024/05/14/info-gap-v2/&title=手工提示工程，让我的 AI 信息收集助理变强 10 倍"><i class="fab fa-digg " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://5eqn.vercel.app/2024/05/14/info-gap-v2/&name=手工提示工程，让我的 AI 信息收集助理变强 10 倍&description="><i class="fab fa-tumblr " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://news.ycombinator.com/submitlink?u=https://5eqn.vercel.app/2024/05/14/info-gap-v2/&t=手工提示工程，让我的 AI 信息收集助理变强 10 倍"><i class="fab fa-hacker-news " aria-hidden="true"></i></a></li>
 </ul>
 
     </div>
@@ -332,17 +332,17 @@
 
     <div id="share-footer" style="display: none">
       <ul>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://blog.5eqn.top/2024/05/14/info-gap-v2/"><i class="fab fa-facebook fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://blog.5eqn.top/2024/05/14/info-gap-v2/&text=手工提示工程，让我的 AI 信息收集助理变强 10 倍"><i class="fab fa-twitter fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://blog.5eqn.top/2024/05/14/info-gap-v2/&title=手工提示工程，让我的 AI 信息收集助理变强 10 倍"><i class="fab fa-linkedin fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://blog.5eqn.top/2024/05/14/info-gap-v2/&is_video=false&description=手工提示工程，让我的 AI 信息收集助理变强 10 倍"><i class="fab fa-pinterest fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" href="mailto:?subject=手工提示工程，让我的 AI 信息收集助理变强 10 倍&body=Check out this article: https://blog.5eqn.top/2024/05/14/info-gap-v2/"><i class="fa-solid fa-envelope fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://blog.5eqn.top/2024/05/14/info-gap-v2/&title=手工提示工程，让我的 AI 信息收集助理变强 10 倍"><i class="fab fa-get-pocket fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://blog.5eqn.top/2024/05/14/info-gap-v2/&title=手工提示工程，让我的 AI 信息收集助理变强 10 倍"><i class="fab fa-reddit fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://blog.5eqn.top/2024/05/14/info-gap-v2/&title=手工提示工程，让我的 AI 信息收集助理变强 10 倍"><i class="fab fa-stumbleupon fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://blog.5eqn.top/2024/05/14/info-gap-v2/&title=手工提示工程，让我的 AI 信息收集助理变强 10 倍"><i class="fab fa-digg fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://blog.5eqn.top/2024/05/14/info-gap-v2/&name=手工提示工程，让我的 AI 信息收集助理变强 10 倍&description="><i class="fab fa-tumblr fa-lg" aria-hidden="true"></i></a></li>
-  <li><a class="icon" target="_blank" rel="noopener" href="https://news.ycombinator.com/submitlink?u=https://blog.5eqn.top/2024/05/14/info-gap-v2/&t=手工提示工程，让我的 AI 信息收集助理变强 10 倍"><i class="fab fa-hacker-news fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://5eqn.vercel.app/2024/05/14/info-gap-v2/"><i class="fab fa-facebook fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://5eqn.vercel.app/2024/05/14/info-gap-v2/&text=手工提示工程，让我的 AI 信息收集助理变强 10 倍"><i class="fab fa-twitter fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://5eqn.vercel.app/2024/05/14/info-gap-v2/&title=手工提示工程，让我的 AI 信息收集助理变强 10 倍"><i class="fab fa-linkedin fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://5eqn.vercel.app/2024/05/14/info-gap-v2/&is_video=false&description=手工提示工程，让我的 AI 信息收集助理变强 10 倍"><i class="fab fa-pinterest fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" href="mailto:?subject=手工提示工程，让我的 AI 信息收集助理变强 10 倍&body=Check out this article: https://5eqn.vercel.app/2024/05/14/info-gap-v2/"><i class="fa-solid fa-envelope fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://5eqn.vercel.app/2024/05/14/info-gap-v2/&title=手工提示工程，让我的 AI 信息收集助理变强 10 倍"><i class="fab fa-get-pocket fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://5eqn.vercel.app/2024/05/14/info-gap-v2/&title=手工提示工程，让我的 AI 信息收集助理变强 10 倍"><i class="fab fa-reddit fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://5eqn.vercel.app/2024/05/14/info-gap-v2/&title=手工提示工程，让我的 AI 信息收集助理变强 10 倍"><i class="fab fa-stumbleupon fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://5eqn.vercel.app/2024/05/14/info-gap-v2/&title=手工提示工程，让我的 AI 信息收集助理变强 10 倍"><i class="fab fa-digg fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://5eqn.vercel.app/2024/05/14/info-gap-v2/&name=手工提示工程，让我的 AI 信息收集助理变强 10 倍&description="><i class="fab fa-tumblr fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://news.ycombinator.com/submitlink?u=https://5eqn.vercel.app/2024/05/14/info-gap-v2/&t=手工提示工程，让我的 AI 信息收集助理变强 10 倍"><i class="fab fa-hacker-news fa-lg" aria-hidden="true"></i></a></li>
 </ul>
 
     </div>

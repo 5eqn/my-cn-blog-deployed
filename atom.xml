@@ -3,11 +3,11 @@
   <title>5eqn 的博客</title>
   
   
-  <link href="https://blog.5eqn.top/atom.xml" rel="self"/>
+  <link href="https://5eqn.vercel.app/atom.xml" rel="self"/>
   
-  <link href="https://blog.5eqn.top/"/>
+  <link href="https://5eqn.vercel.app/"/>
   <updated>2026-10-31T08:46:51.834Z</updated>
-  <id>https://blog.5eqn.top/</id>
+  <id>https://5eqn.vercel.app/</id>
   
   <author>
     <name>5eqn</name>
@@ -18,8 +18,8 @@
   
   <entry>
     <title>Prompt Thrownness</title>
-    <link href="https://blog.5eqn.top/2026/10/29/thrownness/"/>
-    <id>https://blog.5eqn.top/2026/10/29/thrownness/</id>
+    <link href="https://5eqn.vercel.app/2026/10/29/thrownness/"/>
+    <id>https://5eqn.vercel.app/2026/10/29/thrownness/</id>
     <published>2026-10-29T12:51:36.000Z</published>
     <updated>2026-10-31T08:46:51.834Z</updated>
     
@@ -37,16 +37,16 @@
     
     
     
-    <category term="哲学" scheme="https://blog.5eqn.top/tags/%E5%93%B2%E5%AD%A6/"/>
+    <category term="哲学" scheme="https://5eqn.vercel.app/tags/%E5%93%B2%E5%AD%A6/"/>
     
-    <category term="道家" scheme="https://blog.5eqn.top/tags/%E9%81%93%E5%AE%B6/"/>
+    <category term="道家" scheme="https://5eqn.vercel.app/tags/%E9%81%93%E5%AE%B6/"/>
     
   </entry>
   
   <entry>
     <title>《逍遥游》中「逍遥」境界在现代社会可能达到吗？</title>
-    <link href="https://blog.5eqn.top/2025/01/12/tao/"/>
-    <id>https://blog.5eqn.top/2025/01/12/tao/</id>
+    <link href="https://5eqn.vercel.app/2025/01/12/tao/"/>
+    <id>https://5eqn.vercel.app/2025/01/12/tao/</id>
     <published>2025-01-12T03:33:35.000Z</published>
     <updated>2026-10-31T08:44:33.929Z</updated>
     
@@ -63,16 +63,16 @@
     
     
     
-    <category term="哲学" scheme="https://blog.5eqn.top/tags/%E5%93%B2%E5%AD%A6/"/>
+    <category term="哲学" scheme="https://5eqn.vercel.app/tags/%E5%93%B2%E5%AD%A6/"/>
     
-    <category term="道家" scheme="https://blog.5eqn.top/tags/%E9%81%93%E5%AE%B6/"/>
+    <category term="道家" scheme="https://5eqn.vercel.app/tags/%E9%81%93%E5%AE%B6/"/>
     
   </entry>
   
   <entry>
     <title>Win11 + Arch 双系统蓝牙配对折腾日记</title>
-    <link href="https://blog.5eqn.top/2025/01/07/bluetooth/"/>
-    <id>https://blog.5eqn.top/2025/01/07/bluetooth/</id>
+    <link href="https://5eqn.vercel.app/2025/01/07/bluetooth/"/>
+    <id>https://5eqn.vercel.app/2025/01/07/bluetooth/</id>
     <published>2025-01-07T12:43:17.000Z</published>
     <updated>2026-07-31T02:49:54.750Z</updated>
     
@@ -87,16 +87,16 @@
     
     
     
-    <category term="编程" scheme="https://blog.5eqn.top/tags/%E7%BC%96%E7%A8%8B/"/>
+    <category term="编程" scheme="https://5eqn.vercel.app/tags/%E7%BC%96%E7%A8%8B/"/>
     
-    <category term="Linux" scheme="https://blog.5eqn.top/tags/Linux/"/>
+    <category term="Linux" scheme="https://5eqn.vercel.app/tags/Linux/"/>
     
   </entry>
   
   <entry>
     <title>存在主义的一些民间版本</title>
-    <link href="https://blog.5eqn.top/2024/12/15/exist/"/>
-    <id>https://blog.5eqn.top/2024/12/15/exist/</id>
+    <link href="https://5eqn.vercel.app/2024/12/15/exist/"/>
+    <id>https://5eqn.vercel.app/2024/12/15/exist/</id>
     <published>2024-12-15T14:32:55.000Z</published>
     <updated>2026-07-31T03:10:56.016Z</updated>
     
@@ -115,14 +115,14 @@
     
     
     
-    <category term="哲学" scheme="https://blog.5eqn.top/tags/%E5%93%B2%E5%AD%A6/"/>
+    <category term="哲学" scheme="https://5eqn.vercel.app/tags/%E5%93%B2%E5%AD%A6/"/>
     
   </entry>
   
   <entry>
     <title>Waydroid 折腾日记</title>
-    <link href="https://blog.5eqn.top/2024/10/22/waydroid/"/>
-    <id>https://blog.5eqn.top/2024/10/22/waydroid/</id>
+    <link href="https://5eqn.vercel.app/2024/10/22/waydroid/"/>
+    <id>https://5eqn.vercel.app/2024/10/22/waydroid/</id>
     <published>2024-10-22T07:58:29.000Z</published>
     <updated>2026-07-31T02:49:54.760Z</updated>
     
@@ -138,18 +138,18 @@
     
     
     
-    <category term="编程" scheme="https://blog.5eqn.top/tags/%E7%BC%96%E7%A8%8B/"/>
+    <category term="编程" scheme="https://5eqn.vercel.app/tags/%E7%BC%96%E7%A8%8B/"/>
     
-    <category term="Linux" scheme="https://blog.5eqn.top/tags/Linux/"/>
+    <category term="Linux" scheme="https://5eqn.vercel.app/tags/Linux/"/>
     
-    <category term="Wayland" scheme="https://blog.5eqn.top/tags/Wayland/"/>
+    <category term="Wayland" scheme="https://5eqn.vercel.app/tags/Wayland/"/>
     
   </entry>
   
   <entry>
     <title>自动编程离我们多远？</title>
-    <link href="https://blog.5eqn.top/2024/05/16/auto-code/"/>
-    <id>https://blog.5eqn.top/2024/05/16/auto-code/</id>
+    <link href="https://5eqn.vercel.app/2024/05/16/auto-code/"/>
+    <id>https://5eqn.vercel.app/2024/05/16/auto-code/</id>
     <published>2024-05-16T04:39:04.000Z</published>
     <updated>2026-07-31T02:49:54.750Z</updated>
     
@@ -164,20 +164,20 @@
     
     
     
-    <category term="编程" scheme="https://blog.5eqn.top/tags/%E7%BC%96%E7%A8%8B/"/>
+    <category term="编程" scheme="https://5eqn.vercel.app/tags/%E7%BC%96%E7%A8%8B/"/>
     
-    <category term="AI" scheme="https://blog.5eqn.top/tags/AI/"/>
+    <category term="AI" scheme="https://5eqn.vercel.app/tags/AI/"/>
     
-    <category term="大模型" scheme="https://blog.5eqn.top/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/"/>
+    <category term="大模型" scheme="https://5eqn.vercel.app/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/"/>
     
-    <category term="Agent" scheme="https://blog.5eqn.top/tags/Agent/"/>
+    <category term="Agent" scheme="https://5eqn.vercel.app/tags/Agent/"/>
     
   </entry>
   
   <entry>
     <title>手工提示工程，让我的 AI 信息收集助理变强 10 倍</title>
-    <link href="https://blog.5eqn.top/2024/05/14/info-gap-v2/"/>
-    <id>https://blog.5eqn.top/2024/05/14/info-gap-v2/</id>
+    <link href="https://5eqn.vercel.app/2024/05/14/info-gap-v2/"/>
+    <id>https://5eqn.vercel.app/2024/05/14/info-gap-v2/</id>
     <published>2024-05-14T08:06:52.000Z</published>
     <updated>2026-07-31T02:49:54.751Z</updated>
     
@@ -192,20 +192,20 @@
     
     
     
-    <category term="编程" scheme="https://blog.5eqn.top/tags/%E7%BC%96%E7%A8%8B/"/>
+    <category term="编程" scheme="https://5eqn.vercel.app/tags/%E7%BC%96%E7%A8%8B/"/>
     
-    <category term="AI" scheme="https://blog.5eqn.top/tags/AI/"/>
+    <category term="AI" scheme="https://5eqn.vercel.app/tags/AI/"/>
     
-    <category term="大模型" scheme="https://blog.5eqn.top/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/"/>
+    <category term="大模型" scheme="https://5eqn.vercel.app/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/"/>
     
-    <category term="Agent" scheme="https://blog.5eqn.top/tags/Agent/"/>
+    <category term="Agent" scheme="https://5eqn.vercel.app/tags/Agent/"/>
     
   </entry>
   
   <entry>
     <title>我搭建了一个 24h 运行的 AI 助理来收集信息</title>
-    <link href="https://blog.5eqn.top/2024/05/12/info-gap/"/>
-    <id>https://blog.5eqn.top/2024/05/12/info-gap/</id>
+    <link href="https://5eqn.vercel.app/2024/05/12/info-gap/"/>
+    <id>https://5eqn.vercel.app/2024/05/12/info-gap/</id>
     <published>2024-05-12T08:17:42.000Z</published>
     <updated>2026-07-31T02:49:54.751Z</updated>
     
@@ -220,20 +220,20 @@
     
     
     
-    <category term="编程" scheme="https://blog.5eqn.top/tags/%E7%BC%96%E7%A8%8B/"/>
+    <category term="编程" scheme="https://5eqn.vercel.app/tags/%E7%BC%96%E7%A8%8B/"/>
     
-    <category term="AI" scheme="https://blog.5eqn.top/tags/AI/"/>
+    <category term="AI" scheme="https://5eqn.vercel.app/tags/AI/"/>
     
-    <category term="大模型" scheme="https://blog.5eqn.top/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/"/>
+    <category term="大模型" scheme="https://5eqn.vercel.app/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/"/>
     
-    <category term="Agent" scheme="https://blog.5eqn.top/tags/Agent/"/>
+    <category term="Agent" scheme="https://5eqn.vercel.app/tags/Agent/"/>
     
   </entry>
   
   <entry>
     <title>信息时代的哲学重构</title>
-    <link href="https://blog.5eqn.top/2023/12/07/philo-reconstruct/"/>
-    <id>https://blog.5eqn.top/2023/12/07/philo-reconstruct/</id>
+    <link href="https://5eqn.vercel.app/2023/12/07/philo-reconstruct/"/>
+    <id>https://5eqn.vercel.app/2023/12/07/philo-reconstruct/</id>
     <published>2023-12-07T00:10:56.000Z</published>
     <updated>2026-07-31T02:49:54.751Z</updated>
     
@@ -248,14 +248,14 @@
     
     
     
-    <category term="哲学" scheme="https://blog.5eqn.top/tags/%E5%93%B2%E5%AD%A6/"/>
+    <category term="哲学" scheme="https://5eqn.vercel.app/tags/%E5%93%B2%E5%AD%A6/"/>
     
   </entry>
   
   <entry>
     <title>阅读论文介绍还是原论文？</title>
-    <link href="https://blog.5eqn.top/2023/11/03/why-original/"/>
-    <id>https://blog.5eqn.top/2023/11/03/why-original/</id>
+    <link href="https://5eqn.vercel.app/2023/11/03/why-original/"/>
+    <id>https://5eqn.vercel.app/2023/11/03/why-original/</id>
     <published>2023-11-03T12:19:39.000Z</published>
     <updated>2026-07-31T02:49:54.760Z</updated>
     
@@ -270,16 +270,16 @@
     
     
     
-    <category term="编程" scheme="https://blog.5eqn.top/tags/%E7%BC%96%E7%A8%8B/"/>
+    <category term="编程" scheme="https://5eqn.vercel.app/tags/%E7%BC%96%E7%A8%8B/"/>
     
-    <category term="AI" scheme="https://blog.5eqn.top/tags/AI/"/>
+    <category term="AI" scheme="https://5eqn.vercel.app/tags/AI/"/>
     
   </entry>
   
   <entry>
     <title>JavaScript 让我为之癫狂</title>
-    <link href="https://blog.5eqn.top/2023/09/15/js-crazy/"/>
-    <id>https://blog.5eqn.top/2023/09/15/js-crazy/</id>
+    <link href="https://5eqn.vercel.app/2023/09/15/js-crazy/"/>
+    <id>https://5eqn.vercel.app/2023/09/15/js-crazy/</id>
     <published>2023-09-15T07:59:42.000Z</published>
     <updated>2026-07-31T02:49:54.751Z</updated>
     
@@ -295,18 +295,18 @@
     
     
     
-    <category term="编程" scheme="https://blog.5eqn.top/tags/%E7%BC%96%E7%A8%8B/"/>
+    <category term="编程" scheme="https://5eqn.vercel.app/tags/%E7%BC%96%E7%A8%8B/"/>
     
-    <category term="前端" scheme="https://blog.5eqn.top/tags/%E5%89%8D%E7%AB%AF/"/>
+    <category term="前端" scheme="https://5eqn.vercel.app/tags/%E5%89%8D%E7%AB%AF/"/>
     
-    <category term="JavaScript" scheme="https://blog.5eqn.top/tags/JavaScript/"/>
+    <category term="JavaScript" scheme="https://5eqn.vercel.app/tags/JavaScript/"/>
     
   </entry>
   
   <entry>
     <title>尝试理解立方类型论</title>
-    <link href="https://blog.5eqn.top/2023/07/07/cubical/"/>
-    <id>https://blog.5eqn.top/2023/07/07/cubical/</id>
+    <link href="https://5eqn.vercel.app/2023/07/07/cubical/"/>
+    <id>https://5eqn.vercel.app/2023/07/07/cubical/</id>
     <published>2023-07-07T07:54:08.000Z</published>
     <updated>2026-07-31T02:49:54.750Z</updated>
     
@@ -321,16 +321,16 @@
     
     
     
-    <category term="编程" scheme="https://blog.5eqn.top/tags/%E7%BC%96%E7%A8%8B/"/>
+    <category term="编程" scheme="https://5eqn.vercel.app/tags/%E7%BC%96%E7%A8%8B/"/>
     
-    <category term="PL" scheme="https://blog.5eqn.top/tags/PL/"/>
+    <category term="PL" scheme="https://5eqn.vercel.app/tags/PL/"/>
     
   </entry>
   
   <entry>
     <title>同伦类型论学习笔记</title>
-    <link href="https://blog.5eqn.top/2023/06/28/hott-learn/"/>
-    <id>https://blog.5eqn.top/2023/06/28/hott-learn/</id>
+    <link href="https://5eqn.vercel.app/2023/06/28/hott-learn/"/>
+    <id>https://5eqn.vercel.app/2023/06/28/hott-learn/</id>
     <published>2023-06-28T09:28:45.000Z</published>
     <updated>2026-07-31T02:49:54.751Z</updated>
     
@@ -346,14 +346,14 @@
     
     
     
-    <category term="数学" scheme="https://blog.5eqn.top/tags/%E6%95%B0%E5%AD%A6/"/>
+    <category term="数学" scheme="https://5eqn.vercel.app/tags/%E6%95%B0%E5%AD%A6/"/>
     
   </entry>
   
   <entry>
     <title>学习 Git</title>
-    <link href="https://blog.5eqn.top/2023/06/27/git/"/>
-    <id>https://blog.5eqn.top/2023/06/27/git/</id>
+    <link href="https://5eqn.vercel.app/2023/06/27/git/"/>
+    <id>https://5eqn.vercel.app/2023/06/27/git/</id>
     <published>2023-06-27T08:59:51.000Z</published>
     <updated>2026-07-31T02:49:54.751Z</updated>
     
@@ -369,14 +369,14 @@
     
     
     
-    <category term="编程" scheme="https://blog.5eqn.top/tags/%E7%BC%96%E7%A8%8B/"/>
+    <category term="编程" scheme="https://5eqn.vercel.app/tags/%E7%BC%96%E7%A8%8B/"/>
     
   </entry>
   
   <entry>
     <title>换来令片令我大脑升级</title>
-    <link href="https://blog.5eqn.top/2023/06/24/fix-upgrade/"/>
-    <id>https://blog.5eqn.top/2023/06/24/fix-upgrade/</id>
+    <link href="https://5eqn.vercel.app/2023/06/24/fix-upgrade/"/>
+    <id>https://5eqn.vercel.app/2023/06/24/fix-upgrade/</id>
     <published>2023-06-24T00:38:42.000Z</published>
     <updated>2026-07-31T02:49:54.750Z</updated>
     
@@ -392,14 +392,14 @@
     
     
     
-    <category term="生活" scheme="https://blog.5eqn.top/tags/%E7%94%9F%E6%B4%BB/"/>
+    <category term="生活" scheme="https://5eqn.vercel.app/tags/%E7%94%9F%E6%B4%BB/"/>
     
   </entry>
   
   <entry>
     <title>记一次修自行车</title>
-    <link href="https://blog.5eqn.top/2023/06/23/fix/"/>
-    <id>https://blog.5eqn.top/2023/06/23/fix/</id>
+    <link href="https://5eqn.vercel.app/2023/06/23/fix/"/>
+    <id>https://5eqn.vercel.app/2023/06/23/fix/</id>
     <published>2023-06-23T01:08:25.000Z</published>
     <updated>2026-07-31T02:49:54.750Z</updated>
     
@@ -414,14 +414,14 @@
     
     
     
-    <category term="生活" scheme="https://blog.5eqn.top/tags/%E7%94%9F%E6%B4%BB/"/>
+    <category term="生活" scheme="https://5eqn.vercel.app/tags/%E7%94%9F%E6%B4%BB/"/>
     
   </entry>
   
   <entry>
     <title>Iced 框架功能探索</title>
-    <link href="https://blog.5eqn.top/2023/06/22/iced-again/"/>
-    <id>https://blog.5eqn.top/2023/06/22/iced-again/</id>
+    <link href="https://5eqn.vercel.app/2023/06/22/iced-again/"/>
+    <id>https://5eqn.vercel.app/2023/06/22/iced-again/</id>
     <published>2023-06-22T02:37:14.000Z</published>
     <updated>2026-07-31T02:49:54.751Z</updated>
     
@@ -437,16 +437,16 @@
     
     
     
-    <category term="编程" scheme="https://blog.5eqn.top/tags/%E7%BC%96%E7%A8%8B/"/>
+    <category term="编程" scheme="https://5eqn.vercel.app/tags/%E7%BC%96%E7%A8%8B/"/>
     
-    <category term="前端" scheme="https://blog.5eqn.top/tags/%E5%89%8D%E7%AB%AF/"/>
+    <category term="前端" scheme="https://5eqn.vercel.app/tags/%E5%89%8D%E7%AB%AF/"/>
     
   </entry>
   
   <entry>
     <title>Iced 框架初体验</title>
-    <link href="https://blog.5eqn.top/2023/06/21/iced/"/>
-    <id>https://blog.5eqn.top/2023/06/21/iced/</id>
+    <link href="https://5eqn.vercel.app/2023/06/21/iced/"/>
+    <id>https://5eqn.vercel.app/2023/06/21/iced/</id>
     <published>2023-06-21T09:24:35.000Z</published>
     <updated>2026-07-31T02:49:54.751Z</updated>
     
@@ -461,16 +461,16 @@
     
     
     
-    <category term="编程" scheme="https://blog.5eqn.top/tags/%E7%BC%96%E7%A8%8B/"/>
+    <category term="编程" scheme="https://5eqn.vercel.app/tags/%E7%BC%96%E7%A8%8B/"/>
     
-    <category term="前端" scheme="https://blog.5eqn.top/tags/%E5%89%8D%E7%AB%AF/"/>
+    <category term="前端" scheme="https://5eqn.vercel.app/tags/%E5%89%8D%E7%AB%AF/"/>
     
   </entry>
   
   <entry>
     <title>大学物理不应该需要花时间学</title>
-    <link href="https://blog.5eqn.top/2023/06/21/phy-nonde/"/>
-    <id>https://blog.5eqn.top/2023/06/21/phy-nonde/</id>
+    <link href="https://5eqn.vercel.app/2023/06/21/phy-nonde/"/>
+    <id>https://5eqn.vercel.app/2023/06/21/phy-nonde/</id>
     <published>2023-06-20T21:58:23.000Z</published>
     <updated>2026-07-31T03:20:23.352Z</updated>
     
@@ -485,14 +485,14 @@
     
     
     
-    <category term="课内" scheme="https://blog.5eqn.top/tags/%E8%AF%BE%E5%86%85/"/>
+    <category term="课内" scheme="https://5eqn.vercel.app/tags/%E8%AF%BE%E5%86%85/"/>
     
   </entry>
   
   <entry>
     <title>关于失眠的现象学观察</title>
-    <link href="https://blog.5eqn.top/2023/06/20/sleep/"/>
-    <id>https://blog.5eqn.top/2023/06/20/sleep/</id>
+    <link href="https://5eqn.vercel.app/2023/06/20/sleep/"/>
+    <id>https://5eqn.vercel.app/2023/06/20/sleep/</id>
     <published>2023-06-19T20:53:22.000Z</published>
     <updated>2026-07-31T03:20:33.204Z</updated>
     
@@ -507,7 +507,7 @@
     
     
     
-    <category term="生活" scheme="https://blog.5eqn.top/tags/%E7%94%9F%E6%B4%BB/"/>
+    <category term="生活" scheme="https://5eqn.vercel.app/tags/%E7%94%9F%E6%B4%BB/"/>
     
   </entry>
   
