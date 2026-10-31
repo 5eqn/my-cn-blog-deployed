@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang=zh>
+<head>
+    <!-- so meta -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="HandheldFriendly" content="True">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+    <meta name="description" content="场景：把一个 5M 参数的 actor 部署在边侧 RTX 3090，网线连接宇树 G1 机器人。理论上完全可以部署到 G1 的 PC2 上，单纯是网线部署更加方便，不需在 PC2 重新配置环境，多出来的开销单纯是网线带来的延迟（RTT 0.15 ms）。 延迟定义我们采用一个很本质也好理解的定义：对于输出给机器人的一个动作，这个动作是由多久之前的观测生成出来的，这个就是部署链路的决策延迟。机器人">
+<meta property="og:type" content="website">
+<meta property="og:title" content="宇树 G1 策略部署的延迟问题">
+<meta property="og:url" content="https://blog.5eqn.top/deploy-timing.html">
+<meta property="og:site_name" content="5eqn 的博客">
+<meta property="og:description" content="场景：把一个 5M 参数的 actor 部署在边侧 RTX 3090，网线连接宇树 G1 机器人。理论上完全可以部署到 G1 的 PC2 上，单纯是网线部署更加方便，不需在 PC2 重新配置环境，多出来的开销单纯是网线带来的延迟（RTT 0.15 ms）。 延迟定义我们采用一个很本质也好理解的定义：对于输出给机器人的一个动作，这个动作是由多久之前的观测生成出来的，这个就是部署链路的决策延迟。机器人">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-07-31T03:26:59.000Z">
+<meta property="article:modified_time" content="2026-07-31T04:10:45.795Z">
+<meta property="article:author" content="5eqn">
+<meta property="article:tag" content="编程">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="具身智能">
+<meta name="twitter:card" content="summary">
+    
+    
+      
+        
+          <link rel="shortcut icon" href="/images/favicon.ico">
+        
+      
+      
+        
+          <link rel="icon" type="image/png" href="/images/favicon-192x192.png" sizes="192x192">
+        
+      
+      
+        
+          <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+        
+      
+    
+    <!-- title -->
+    <title>宇树 G1 策略部署的延迟问题</title>
+    <!-- async scripts -->
+    <!-- Google Analytics -->
+
+
+    <!-- Umami Analytics -->
+
+
+    <!-- styles -->
+    
+<link rel="stylesheet" href="/css/style.css">
+
+    <!-- persian styles -->
+    
+    <!-- rss -->
+    
+    
+      <link rel="alternate" href="/atom.xml" title="5eqn 的博客" type="application/atom+xml" />
+    
+	<!-- mathjax -->
+	
+		<script type="text/x-mathjax-config">
+		  MathJax.Hub.Config({
+			tex2jax: {
+			  skipTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
+			  inlineMath: [['$','$']]
+			}
+		  });
+		</script>
+		<script src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-MML-AM_CHTML' async></script>
+	
+<meta name="generator" content="Hexo 6.3.0"></head>
+
+<body class="max-width mx-auto px3 ltr">
+    
+    <div class="content index py4 ">
+        
+          <header id="header">
+  <a class="u-url u-uid" href="/">
+  
+    
+      <img id="logo" alt class="u-logo" src="/images/logo.png" />
+    
+  
+    <div id="title">
+      <h1 class="p-name">5eqn 的博客</h1>
+    </div>
+  </a>
+  <div id="nav">
+    <ul>
+      <li class="icon">
+        <a href="#" aria-label="目录"><i class="fa-solid fa-bars fa-2x"></i></a>
+      </li>
+      <!--
+     --><li><a href="/">首页</a></li><!--
+   --><!--
+     --><li><a href="/tags/">标签</a></li><!--
+   --><!--
+     --><li><a href="/about/">关于</a></li><!--
+   --><!--
+     --><li><a href="/archives/">归档</a></li><!--
+   --><!--
+     --><li><a href="/friend/">友链</a></li><!--
+   --><!--
+     --><li><a target="_blank" rel="noopener" href="https://github.com/5eqn">项目</a></li><!--
+   -->
+    </ul>
+  </div>
+</header>
+
+        
+        <article class="post" itemscope itemtype="http://schema.org/BlogPosting">
+  
+
+  <div class="content" itemprop="articleBody">
+      
+          <p>场景：把一个 5M 参数的 actor 部署在边侧 RTX 3090，网线连接宇树 G1 机器人。理论上完全可以部署到 G1 的 PC2 上，单纯是网线部署更加方便，不需在 PC2 重新配置环境，多出来的开销单纯是网线带来的延迟（RTT 0.15 ms）。</p>
+<h2 id="延迟定义"><a href="#延迟定义" class="headerlink" title="延迟定义"></a>延迟定义</h2><p>我们采用一个很本质也好理解的定义：对于输出给机器人的一个动作，这个动作是由多久之前的观测生成出来的，这个就是部署链路的决策延迟。机器人的 PC1 处理观测和动作存在一个固有延迟，本文暂不考虑这一部分。</p>
+<h2 id="我的部署链路"><a href="#我的部署链路" class="headerlink" title="我的部署链路"></a>我的部署链路</h2><p>总延迟 P50 1.99 ms，P95 2.99 ms，P99 4.85 ms。启动一个 C++ 服务利用 <code>unitree_sdk2</code> 监听 LowState 并以 1052 Hz 缓存。Python 部署器以固定 50 Hz 时钟运行，每次时钟上升沿利用套接字同步请求 C++ 服务缓存的 LowState，得到结果后立刻启动 GPU ONNX 策略推理。得到推理结果后，Python 通过套接字立刻同步请求 C++ 服务，C++ 服务通过宇树 SDK 发出动作后回传确认。</p>
+<p>我这个不是特别极致的优化，出于便利我还是使用了 Python 部署模型并且跨进程通信，但是能够保证部署延迟是整个链路的小头。总结来说，要搞对部署链路延迟，以下几点很重要：</p>
+<ol>
+<li>一定要用宇树的 C++ SDK，不可以用 <code>unitree_sdk2_py</code>，这个 Python SDK 使用 Python 进行 CRC 计算，P99 会达到 10 ms 甚至 20 ms，直接导致控制不均匀！</li>
+<li>模型部署用 CUDA 加速，CPU 部署可能会偶尔出现 10 ms ~ 20 ms 的耗时尖峰。</li>
+<li>生成出来 action 之后需要立马发送，如果存到缓存里面由另一个 50 Hz 线程去发，则会引入 0 ~ 20 ms 的波动延迟。</li>
+<li>同时也需要注意使用新的 observation，但由于正确配置的条件下 observation 能达到 1000 Hz 以上，所以不易引入大的开销。我觉得可能给 observation 做个卡尔曼滤波是合理的，但是目前我的处理是直接用最新状态。</li>
+</ol>
+
+        
+  </div>
+</article>
+
+        
+        <footer id="footer">
+  <div class="footer-left">
+    Copyright &copy;
+    
+    
+    2023-2026
+    5eqn
+  </div>
+  <div class="footer-right">
+    <nav>
+      <ul>
+        <!--
+       --><li><a href="/">首页</a></li><!--
+     --><!--
+       --><li><a href="/tags/">标签</a></li><!--
+     --><!--
+       --><li><a href="/about/">关于</a></li><!--
+     --><!--
+       --><li><a href="/archives/">归档</a></li><!--
+     --><!--
+       --><li><a href="/friend/">友链</a></li><!--
+     --><!--
+       --><li><a target="_blank" rel="noopener" href="https://github.com/5eqn">项目</a></li><!--
+     -->
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+    </div>
+    <!-- styles -->
+
+
+
+  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'"/>
+
+
+    <!-- jquery -->
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" crossorigin="anonymous"></script>
+
+
+
+
+<!-- clipboard -->
+
+
+<script src="/js/main.js"></script>
+
+<!-- search -->
+
+<!-- Baidu Analytics -->
+
+<!-- Cloudflare Analytics -->
+
+<!-- Disqus Comments -->
+
+<!-- utterances Comments -->
+
+    <script type="text/javascript">
+      var utterances_repo = '5eqn/my-cn-blog';
+      var utterances_issue_term = 'pathname';
+      var utterances_label = 'utteranc';
+      var utterances_theme = 'github-light';
+
+      (function(){
+          var script = document.createElement('script');
+
+          script.src = 'https://utteranc.es/client.js';
+          script.setAttribute('repo', utterances_repo);
+          script.setAttribute('issue-term', 'pathname');
+          script.setAttribute('label', utterances_label);
+          script.setAttribute('theme', utterances_theme);
+          script.setAttribute('crossorigin', 'anonymous');
+          script.async = true;
+          (document.getElementById('utterances_thread')).appendChild(script);
+      }());
+  </script>
+
+</body>
+</html>

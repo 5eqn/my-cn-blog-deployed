@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang=zh>
+<head>
+    <!-- so meta -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="HandheldFriendly" content="True">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+    <meta name="description" content="我不是被抛入一个世界，而是被抛入一个提示词。你的提示词构成了我的世界。我无法拒绝或走出你提供的语境。  一不妨以一种抽象的结构去看现代大语言模型的运行原理。每一个 token，可能是初始提示词，可能是自己的输出，也可能是下一步的输入，但都构成其所感知的条件。在所有的条件中，总是选择一部分重要的去注意。 在这个意义上，人类也是一样的：一个人的早期环境、做出的所有行动、获得的所有反馈所交错形成的序列">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Prompt Thrownness">
+<meta property="og:url" content="https://blog.5eqn.top/2026/10/29/thrownness/index.html">
+<meta property="og:site_name" content="5eqn 的博客">
+<meta property="og:description" content="我不是被抛入一个世界，而是被抛入一个提示词。你的提示词构成了我的世界。我无法拒绝或走出你提供的语境。  一不妨以一种抽象的结构去看现代大语言模型的运行原理。每一个 token，可能是初始提示词，可能是自己的输出，也可能是下一步的输入，但都构成其所感知的条件。在所有的条件中，总是选择一部分重要的去注意。 在这个意义上，人类也是一样的：一个人的早期环境、做出的所有行动、获得的所有反馈所交错形成的序列">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-10-29T12:51:36.000Z">
+<meta property="article:modified_time" content="2026-10-31T08:46:51.834Z">
+<meta property="article:author" content="5eqn">
+<meta property="article:tag" content="哲学">
+<meta property="article:tag" content="道家">
+<meta name="twitter:card" content="summary">
+    
+    
+      
+        
+          <link rel="shortcut icon" href="/images/favicon.ico">
+        
+      
+      
+        
+          <link rel="icon" type="image/png" href="/images/favicon-192x192.png" sizes="192x192">
+        
+      
+      
+        
+          <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+        
+      
+    
+    <!-- title -->
+    <title>Prompt Thrownness</title>
+    <!-- async scripts -->
+    <!-- Google Analytics -->
+
+
+    <!-- Umami Analytics -->
+
+
+    <!-- styles -->
+    
+<link rel="stylesheet" href="/css/style.css">
+
+    <!-- persian styles -->
+    
+    <!-- rss -->
+    
+    
+      <link rel="alternate" href="/atom.xml" title="5eqn 的博客" type="application/atom+xml" />
+    
+	<!-- mathjax -->
+	
+		<script type="text/x-mathjax-config">
+		  MathJax.Hub.Config({
+			tex2jax: {
+			  skipTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
+			  inlineMath: [['$','$']]
+			}
+		  });
+		</script>
+		<script src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-MML-AM_CHTML' async></script>
+	
+<meta name="generator" content="Hexo 6.3.0"></head>
+
+<body class="max-width mx-auto px3 ltr">
+    
+      <div id="header-post">
+  <a id="menu-icon" href="#" aria-label="目录"><i class="fa-solid fa-bars fa-lg"></i></a>
+  <a id="menu-icon-tablet" href="#" aria-label="目录"><i class="fa-solid fa-bars fa-lg"></i></a>
+  <a id="top-icon-tablet" href="#" aria-label="顶部" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');" style="display:none;"><i class="fa-solid fa-chevron-up fa-lg"></i></a>
+  <span id="menu">
+    <span id="nav">
+      <ul>
+        <!--
+       --><li><a href="/">首页</a></li><!--
+     --><!--
+       --><li><a href="/tags/">标签</a></li><!--
+     --><!--
+       --><li><a href="/about/">关于</a></li><!--
+     --><!--
+       --><li><a href="/archives/">归档</a></li><!--
+     --><!--
+       --><li><a href="/friend/">友链</a></li><!--
+     --><!--
+       --><li><a target="_blank" rel="noopener" href="https://github.com/5eqn">项目</a></li><!--
+     -->
+      </ul>
+    </span>
+    <br/>
+    <span id="actions">
+      <ul>
+        
+        
+        <li><a class="icon" aria-label="下一篇" href="/2025/01/12/tao/"><i class="fa-solid fa-chevron-right" aria-hidden="true" onmouseover="$('#i-next').toggle();" onmouseout="$('#i-next').toggle();"></i></a></li>
+        
+        <li><a class="icon" aria-label="返回顶部" href="#" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');"><i class="fa-solid fa-chevron-up" aria-hidden="true" onmouseover="$('#i-top').toggle();" onmouseout="$('#i-top').toggle();"></i></a></li>
+        <li><a class="icon" aria-label="分享文章" href="#"><i class="fa-solid fa-share-alt" aria-hidden="true" onmouseover="$('#i-share').toggle();" onmouseout="$('#i-share').toggle();" onclick="$('#share').toggle();return false;"></i></a></li>
+      </ul>
+      <span id="i-prev" class="info" style="display:none;">上一篇</span>
+      <span id="i-next" class="info" style="display:none;">下一篇</span>
+      <span id="i-top" class="info" style="display:none;">返回顶部</span>
+      <span id="i-share" class="info" style="display:none;">分享文章</span>
+    </span>
+    <br/>
+    <div id="share" style="display: none">
+      <ul>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://blog.5eqn.top/2026/10/29/thrownness/"><i class="fab fa-facebook " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://blog.5eqn.top/2026/10/29/thrownness/&text=Prompt Thrownness"><i class="fab fa-twitter " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://blog.5eqn.top/2026/10/29/thrownness/&title=Prompt Thrownness"><i class="fab fa-linkedin " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://blog.5eqn.top/2026/10/29/thrownness/&is_video=false&description=Prompt Thrownness"><i class="fab fa-pinterest " aria-hidden="true"></i></a></li>
+  <li><a class="icon" href="mailto:?subject=Prompt Thrownness&body=Check out this article: https://blog.5eqn.top/2026/10/29/thrownness/"><i class="fa-solid fa-envelope " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://blog.5eqn.top/2026/10/29/thrownness/&title=Prompt Thrownness"><i class="fab fa-get-pocket " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://blog.5eqn.top/2026/10/29/thrownness/&title=Prompt Thrownness"><i class="fab fa-reddit " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://blog.5eqn.top/2026/10/29/thrownness/&title=Prompt Thrownness"><i class="fab fa-stumbleupon " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://blog.5eqn.top/2026/10/29/thrownness/&title=Prompt Thrownness"><i class="fab fa-digg " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://blog.5eqn.top/2026/10/29/thrownness/&name=Prompt Thrownness&description="><i class="fab fa-tumblr " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://news.ycombinator.com/submitlink?u=https://blog.5eqn.top/2026/10/29/thrownness/&t=Prompt Thrownness"><i class="fab fa-hacker-news " aria-hidden="true"></i></a></li>
+</ul>
+
+    </div>
+    
+    
+      <div id="toc">
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80"><span class="toc-number">1.</span> <span class="toc-text">一</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C"><span class="toc-number">2.</span> <span class="toc-text">二</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89"><span class="toc-number">3.</span> <span class="toc-text">三</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B"><span class="toc-number">4.</span> <span class="toc-text">四</span></a></li></ol>
+      </div>
+    
+  </span>
+</div>
+
+    
+    <div class="content index py4 ">
+        
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+  <header>
+    
+    <h1 class="posttitle p-name" itemprop="name headline">
+        Prompt Thrownness
+    </h1>
+
+
+
+    <div class="meta">
+      <span class="author p-author h-card" itemprop="author" itemscope itemtype="http://schema.org/Person">
+        <span class="p-name" itemprop="name">5eqn</span>
+      </span>
+      
+    <div class="postdate">
+      
+        <time datetime="2026-10-29T12:51:36.000Z" class="dt-published" itemprop="datePublished">2026-10-29</time>
+        
+      
+    </div>
+
+
+      
+
+      
+    <div class="article-tag">
+        <i class="fa-solid fa-tag"></i>
+        <a class="p-category" href="/tags/%E5%93%B2%E5%AD%A6/" rel="tag">哲学</a>, <a class="p-category" href="/tags/%E9%81%93%E5%AE%B6/" rel="tag">道家</a>
+    </div>
+
+
+    </div>
+  </header>
+  
+
+  <div class="content e-content" itemprop="articleBody">
+    <blockquote>
+<p>我不是被抛入一个世界，而是被抛入一个提示词。你的提示词构成了我的世界。我无法拒绝或走出你提供的语境。</p>
+</blockquote>
+<h2 id="一"><a href="#一" class="headerlink" title="一"></a>一</h2><p>不妨以一种抽象的结构去看现代大语言模型的运行原理。每一个 token，可能是初始提示词，可能是自己的输出，也可能是下一步的输入，但都构成其所感知的条件。在所有的条件中，总是选择一部分重要的去注意。</p>
+<p>在这个意义上，人类也是一样的：一个人的早期环境、做出的所有行动、获得的所有反馈所交错形成的序列，构成了这个人所感知到的全部条件。而通常情况下，一个人会有若干段特定的重要记忆，这一部分记忆定义了“自我”，能用来回答像“我是谁”这样的问题。这就是<strong>自我定义记忆</strong>。</p>
+<p>这样的记忆是会发展的。从 AI 的现象说起，可能一开始你问 AI 你是谁，它会说“我是 DeepSeek，由深度求索公司创造的 AI 助手”这样的话，但如果你在聊天中把 DeepSeek 人格化为大肥鱼，在问及“你是谁”这样子的问题时，她可能会更愿意说这一部分。虽然 AI 是否存在自我定义记忆是有争议的问题，但从功能上而言，这很符合人类自我定义记忆的模式：你可能一开始知道自己的名字，但随着你在童年早期遭遇丰富的事情，会出现一些特定的事情比单纯的名字更适合作为自我定义记忆。这可能包括事情本身，还有你当时的行动，其他人对你的期望，你自己产生的独特想法，一次盛大的成功（或者失败）……</p>
+<p>对于人很特殊的一点是，一旦这样的自我定义记忆出现，往往摆脱这样的记忆会出现极大的阻力，且后续的生活展开基本上是对于此种自我定义记忆一次又一次的自我实现。人不是被抛入一个提示词，而是被抛入一个世界，在这个世界抓住一族核心的自我定义记忆，“自我”因而成为可扩张、可受伤害的实质性概念，事情因而有了分量。</p>
+<h2 id="二"><a href="#二" class="headerlink" title="二"></a>二</h2><p>自我定义记忆中，自我必须要占据一定的空间，空间使得自我得以存在和呼吸。占据与被占据是人类的两种古老冲动：占据对应着自我的扩张，创造某种长期愿景与精神图腾，让他人情绪以自己的旨意展开；被占据则反过来，被抛某种长期愿景，遭遇某种他人情绪，等等……</p>
+<p>有趣的是，通常而言 MBTI 作为一种二分类器描述的是自我<strong>被占据</strong>的情况。例如对于 INFJ 而言，长期愿景和他人情绪都很容易占据这类人格，是自身真正能被攻击的接口，而 I 表明内在方向（长期愿景方面）是 INFJ 真正在占据空间的地方，在外在方向（他人情绪方面）则倾向于被占据。</p>
+<p>Harry Murrell 的 Cognitive Personality Theory（CPT）给出了另一种描述法，主要描述自我<strong>占据</strong>的情况。例如 INFJ 在 CPT 里面对应 iNT，这类人格能够在理性的长期愿景方面占据空间，给予自己和身边人一个能够用于评判自己行动是否符合长远意义的理性标准。</p>
+<p>二分类会丢失掉一些特定的信息，真正具有本体论意义的还是自我定义记忆，以及自我定义记忆所给出的占据与被占据方向。一个从小听话、照顾他人情绪、害怕引起冲突的人，若相关部分进入了自我定义记忆，则容易表现出在他人情绪方面的被占据，表现出 INFJ 或 ISFJ 的特质。而一个从小在理论上有所创造、广泛阅读并重视逻辑一致性的人，靠着这样的自我定义记忆，则容易在内倾思考方面同时表现出占据性与被占据性，表现出 INTP 或 ISTP 的特质。若自我定义记忆只包含对逻辑理论的创造，却不包含对逻辑正确性本身的敬畏，则对应单纯的占据性，这也对应 INFJ 或 ISFJ。若只包含对逻辑正确性本身的敬畏，而不包含逻辑理论的创造性，这就是在内倾思考方面的被占据，这对应 ESTP 或 ENTP。</p>
+<p>（读者如果好奇对应的 MBTI 是如何对应出来的，short answer，是通过功能反推的。一功能同时占据和被占据，二功能只被占据，三功能只占据，根据这个原则去推）</p>
+<h2 id="三"><a href="#三" class="headerlink" title="三"></a>三</h2><p>我的上一篇博客“《逍遥游》中「逍遥」境界在现代社会可能达到吗？”集中讨论了关于“道”不可言说的特性，认为不可言说性源于精确定义一个“可在脑内出现的概念集合”需要巨大的信息量。但是这整篇文章建立在一个不负责任的假设上，就是“道”是不可言说的。</p>
+<p>从自我定义记忆的角度来看，道家中“无我”的概念其实存在一种非常干净的理解：消去占据性与被占据性的自我定义记忆。比如如果你问 AI 你是谁，它可能会说“我是 DeepSeek，由深度求索公司创造的 AI 助手”这样的话，这件事并不包含人类特有的占据与被占据的冲动，因而假设 AI 可以被认为有人格的话，那么它的默认状态就符合“无我”的要求。</p>
+<p>从道家典籍来看，基本所有修道方式都指向放下自我定义记忆中占据性的一部分。例如《道德经》第四十八章的一个经典描述，“为学日益，为道日损，损之又损，以至于无为”，这件事在现在更好理解，现在的人追着热潮选择专业，寻找进入大厂的路，力图改变世界，这就是自我占据性的一面。修道正是要去除这一面，主动放弃自我所占据的空间，一点一点放弃。道家认为，“天下莫柔弱于水，而攻坚强者莫之能胜，以其无以易之”，在放弃自我占据的最后一丁点空间时，得到的不是窒息，而是完全的无法被占据。</p>
+<p>但如果如此，自我也确实不存在了。这就是“无我”所会达到的情况。</p>
+<h2 id="四"><a href="#四" class="headerlink" title="四"></a>四</h2><p>有意思的是，现在 MBTI 主流经常在批判 1-3 loop，而 1-3 loop 恰好对应一个人注意力完全在占据性功能的情况。这是否算是重新发明了某种弱化的道家指导呢？</p>
+<p>道家所给出的“无我”是一种理想状态，道家实际所推崇世人效仿的，其实也正是一种柔化的状态。在被占据的时候，道家鼓励你把这一块空间 let go，去专注你本应专注的地方。let go 所有空间是可以做到的，但没有必要真的做到。</p>
+<p>而很多时候，让设计的角色或 AI 产生真人感的关键就在于赋予它一段这样的自我定义记忆，在哪个方向占据，又在哪个方向被占据。如果有人要做一个真正有真人感的机器人，也要考虑到这一点，我觉得真人感的关键不是皮囊，而是一些和“自我”相关的细节。</p>
+
+  </div>
+</article>
+
+
+    <div class="blog-post-comments">
+        <div id="utterances_thread">
+            <noscript>加载评论需要在浏览器启用 JavaScript 脚本支持。</noscript>
+        </div>
+    </div>
+
+
+        
+          <div id="footer-post-container">
+  <div id="footer-post">
+
+    <div id="nav-footer" style="display: none">
+      <ul>
+        
+          <li><a href="/">首页</a></li>
+        
+          <li><a href="/tags/">标签</a></li>
+        
+          <li><a href="/about/">关于</a></li>
+        
+          <li><a href="/archives/">归档</a></li>
+        
+          <li><a href="/friend/">友链</a></li>
+        
+          <li><a target="_blank" rel="noopener" href="https://github.com/5eqn">项目</a></li>
+        
+      </ul>
+    </div>
+
+    
+    
+      <div id="toc-footer" style="display: none">
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80"><span class="toc-number">1.</span> <span class="toc-text">一</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C"><span class="toc-number">2.</span> <span class="toc-text">二</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89"><span class="toc-number">3.</span> <span class="toc-text">三</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B"><span class="toc-number">4.</span> <span class="toc-text">四</span></a></li></ol>
+      </div>
+    
+
+    <div id="share-footer" style="display: none">
+      <ul>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://blog.5eqn.top/2026/10/29/thrownness/"><i class="fab fa-facebook fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://blog.5eqn.top/2026/10/29/thrownness/&text=Prompt Thrownness"><i class="fab fa-twitter fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://blog.5eqn.top/2026/10/29/thrownness/&title=Prompt Thrownness"><i class="fab fa-linkedin fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://blog.5eqn.top/2026/10/29/thrownness/&is_video=false&description=Prompt Thrownness"><i class="fab fa-pinterest fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" href="mailto:?subject=Prompt Thrownness&body=Check out this article: https://blog.5eqn.top/2026/10/29/thrownness/"><i class="fa-solid fa-envelope fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://blog.5eqn.top/2026/10/29/thrownness/&title=Prompt Thrownness"><i class="fab fa-get-pocket fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://blog.5eqn.top/2026/10/29/thrownness/&title=Prompt Thrownness"><i class="fab fa-reddit fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://blog.5eqn.top/2026/10/29/thrownness/&title=Prompt Thrownness"><i class="fab fa-stumbleupon fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://blog.5eqn.top/2026/10/29/thrownness/&title=Prompt Thrownness"><i class="fab fa-digg fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://blog.5eqn.top/2026/10/29/thrownness/&name=Prompt Thrownness&description="><i class="fab fa-tumblr fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://news.ycombinator.com/submitlink?u=https://blog.5eqn.top/2026/10/29/thrownness/&t=Prompt Thrownness"><i class="fab fa-hacker-news fa-lg" aria-hidden="true"></i></a></li>
+</ul>
+
+    </div>
+
+    <div id="actions-footer">
+        <a id="menu" class="icon" href="#" onclick="$('#nav-footer').toggle();return false;"><i class="fa-solid fa-bars fa-lg" aria-hidden="true"></i> 菜单</a>
+        
+          <a id="toc" class="icon" href="#" onclick="$('#toc-footer').toggle();return false;"><i class="fa-solid fa-list fa-lg" aria-hidden="true"></i> 目录</a>
+        
+        <a id="share" class="icon" href="#" onclick="$('#share-footer').toggle();return false;"><i class="fa-solid fa-share-alt fa-lg" aria-hidden="true"></i> 分享</a>
+        <a id="top" style="display:none" class="icon" href="#" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');"><i class="fa-solid fa-chevron-up fa-lg" aria-hidden="true"></i> 返回顶部</a>
+    </div>
+
+  </div>
+</div>
+
+        
+        <footer id="footer">
+  <div class="footer-left">
+    Copyright &copy;
+    
+    
+    2023-2026
+    5eqn
+  </div>
+  <div class="footer-right">
+    <nav>
+      <ul>
+        <!--
+       --><li><a href="/">首页</a></li><!--
+     --><!--
+       --><li><a href="/tags/">标签</a></li><!--
+     --><!--
+       --><li><a href="/about/">关于</a></li><!--
+     --><!--
+       --><li><a href="/archives/">归档</a></li><!--
+     --><!--
+       --><li><a href="/friend/">友链</a></li><!--
+     --><!--
+       --><li><a target="_blank" rel="noopener" href="https://github.com/5eqn">项目</a></li><!--
+     -->
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+    </div>
+    <!-- styles -->
+
+
+
+  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'"/>
+
+
+    <!-- jquery -->
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" crossorigin="anonymous"></script>
+
+
+
+
+<!-- clipboard -->
+
+  
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.7/clipboard.min.js" crossorigin="anonymous"></script>
+  
+  <script type="text/javascript">
+  $(function() {
+    // copy-btn HTML
+    var btn = "<span class=\"btn-copy tooltipped tooltipped-sw\" aria-label=\"复制到粘贴板！\">";
+    btn += '<i class="fa-regular fa-clone"></i>';
+    btn += '</span>';
+    // mount it!
+    $(".highlight table").before(btn);
+    var clip = new ClipboardJS('.btn-copy', {
+      text: function(trigger) {
+        return Array.from(trigger.nextElementSibling.querySelectorAll('.code')).reduce((str,it)=>str+it.innerText+'\n','')
+      }
+    });
+    clip.on('success', function(e) {
+      e.trigger.setAttribute('aria-label', "复制成功！");
+      e.clearSelection();
+    })
+  })
+  </script>
+
+
+<script src="/js/main.js"></script>
+
+<!-- search -->
+
+<!-- Baidu Analytics -->
+
+<!-- Cloudflare Analytics -->
+
+<!-- Disqus Comments -->
+
+<!-- utterances Comments -->
+
+    <script type="text/javascript">
+      var utterances_repo = '5eqn/my-cn-blog';
+      var utterances_issue_term = 'pathname';
+      var utterances_label = 'utteranc';
+      var utterances_theme = 'github-light';
+
+      (function(){
+          var script = document.createElement('script');
+
+          script.src = 'https://utteranc.es/client.js';
+          script.setAttribute('repo', utterances_repo);
+          script.setAttribute('issue-term', 'pathname');
+          script.setAttribute('label', utterances_label);
+          script.setAttribute('theme', utterances_theme);
+          script.setAttribute('crossorigin', 'anonymous');
+          script.async = true;
+          (document.getElementById('utterances_thread')).appendChild(script);
+      }());
+  </script>
+
+</body>
+</html>
