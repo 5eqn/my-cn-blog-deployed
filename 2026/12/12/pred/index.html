@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang=zh>
+<head>
+    <!-- so meta -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="HandheldFriendly" content="True">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+    <meta name="description" content="这个世界上，存在一种狂野的猜想：人类意识本质上是不断预测下一刻所感受到的东西。（注意不是预测所感受到的原始感官信号，而是预测主观加工之后的结果。）无意识部分负责产生行动，预测和行动作为一个控制系统被联合优化，使得结果所带来的惊讶尽可能小。意识所做的唯一事情是预测下一刻，希望的唯一的事情是最小化惊讶。 这件事乍一看很不合理：考虑黑暗房间问题，如果一个人的目标是尽可能降低惊讶，那最优解应该是永远待在一">
+<meta property="og:type" content="article">
+<meta property="og:title" content="你的大脑中没有一个小人">
+<meta property="og:url" content="https://5eqn.vercel.app/2026/12/12/pred/index.html">
+<meta property="og:site_name" content="5eqn 的博客">
+<meta property="og:description" content="这个世界上，存在一种狂野的猜想：人类意识本质上是不断预测下一刻所感受到的东西。（注意不是预测所感受到的原始感官信号，而是预测主观加工之后的结果。）无意识部分负责产生行动，预测和行动作为一个控制系统被联合优化，使得结果所带来的惊讶尽可能小。意识所做的唯一事情是预测下一刻，希望的唯一的事情是最小化惊讶。 这件事乍一看很不合理：考虑黑暗房间问题，如果一个人的目标是尽可能降低惊讶，那最优解应该是永远待在一">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-12T13:55:55.000Z">
+<meta property="article:modified_time" content="2026-12-12T14:07:17.848Z">
+<meta property="article:author" content="5eqn">
+<meta property="article:tag" content="哲学">
+<meta property="article:tag" content="道家">
+<meta name="twitter:card" content="summary">
+    
+    
+      
+        
+          <link rel="shortcut icon" href="/images/favicon.ico">
+        
+      
+      
+        
+          <link rel="icon" type="image/png" href="/images/favicon-192x192.png" sizes="192x192">
+        
+      
+      
+        
+          <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+        
+      
+    
+    <!-- title -->
+    <title>你的大脑中没有一个小人</title>
+    <!-- async scripts -->
+    <!-- Google Analytics -->
+
+
+    <!-- Umami Analytics -->
+
+
+    <!-- styles -->
+    
+<link rel="stylesheet" href="/css/style.css">
+
+    <!-- persian styles -->
+    
+    <!-- rss -->
+    
+    
+      <link rel="alternate" href="/atom.xml" title="5eqn 的博客" type="application/atom+xml" />
+    
+	<!-- mathjax -->
+	
+		<script type="text/x-mathjax-config">
+		  MathJax.Hub.Config({
+			tex2jax: {
+			  skipTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
+			  inlineMath: [['$','$']]
+			}
+		  });
+		</script>
+		<script src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-MML-AM_CHTML' async></script>
+	
+<meta name="generator" content="Hexo 6.3.0"></head>
+
+<body class="max-width mx-auto px3 ltr">
+    
+      <div id="header-post">
+  <a id="menu-icon" href="#" aria-label="目录"><i class="fa-solid fa-bars fa-lg"></i></a>
+  <a id="menu-icon-tablet" href="#" aria-label="目录"><i class="fa-solid fa-bars fa-lg"></i></a>
+  <a id="top-icon-tablet" href="#" aria-label="顶部" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');" style="display:none;"><i class="fa-solid fa-chevron-up fa-lg"></i></a>
+  <span id="menu">
+    <span id="nav">
+      <ul>
+        <!--
+       --><li><a href="/">首页</a></li><!--
+     --><!--
+       --><li><a href="/tags/">标签</a></li><!--
+     --><!--
+       --><li><a href="/about/">关于</a></li><!--
+     --><!--
+       --><li><a href="/archives/">归档</a></li><!--
+     --><!--
+       --><li><a href="/friend/">友链</a></li><!--
+     --><!--
+       --><li><a target="_blank" rel="noopener" href="https://github.com/5eqn">项目</a></li><!--
+     -->
+      </ul>
+    </span>
+    <br/>
+    <span id="actions">
+      <ul>
+        
+        
+        <li><a class="icon" aria-label="下一篇" href="/2026/11/02/explorations/"><i class="fa-solid fa-chevron-right" aria-hidden="true" onmouseover="$('#i-next').toggle();" onmouseout="$('#i-next').toggle();"></i></a></li>
+        
+        <li><a class="icon" aria-label="返回顶部" href="#" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');"><i class="fa-solid fa-chevron-up" aria-hidden="true" onmouseover="$('#i-top').toggle();" onmouseout="$('#i-top').toggle();"></i></a></li>
+        <li><a class="icon" aria-label="分享文章" href="#"><i class="fa-solid fa-share-alt" aria-hidden="true" onmouseover="$('#i-share').toggle();" onmouseout="$('#i-share').toggle();" onclick="$('#share').toggle();return false;"></i></a></li>
+      </ul>
+      <span id="i-prev" class="info" style="display:none;">上一篇</span>
+      <span id="i-next" class="info" style="display:none;">下一篇</span>
+      <span id="i-top" class="info" style="display:none;">返回顶部</span>
+      <span id="i-share" class="info" style="display:none;">分享文章</span>
+    </span>
+    <br/>
+    <div id="share" style="display: none">
+      <ul>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://5eqn.vercel.app/2026/12/12/pred/"><i class="fab fa-facebook " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://5eqn.vercel.app/2026/12/12/pred/&text=你的大脑中没有一个小人"><i class="fab fa-twitter " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://5eqn.vercel.app/2026/12/12/pred/&title=你的大脑中没有一个小人"><i class="fab fa-linkedin " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://5eqn.vercel.app/2026/12/12/pred/&is_video=false&description=你的大脑中没有一个小人"><i class="fab fa-pinterest " aria-hidden="true"></i></a></li>
+  <li><a class="icon" href="mailto:?subject=你的大脑中没有一个小人&body=Check out this article: https://5eqn.vercel.app/2026/12/12/pred/"><i class="fa-solid fa-envelope " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://5eqn.vercel.app/2026/12/12/pred/&title=你的大脑中没有一个小人"><i class="fab fa-get-pocket " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://5eqn.vercel.app/2026/12/12/pred/&title=你的大脑中没有一个小人"><i class="fab fa-reddit " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://5eqn.vercel.app/2026/12/12/pred/&title=你的大脑中没有一个小人"><i class="fab fa-stumbleupon " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://5eqn.vercel.app/2026/12/12/pred/&title=你的大脑中没有一个小人"><i class="fab fa-digg " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://5eqn.vercel.app/2026/12/12/pred/&name=你的大脑中没有一个小人&description="><i class="fab fa-tumblr " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://news.ycombinator.com/submitlink?u=https://5eqn.vercel.app/2026/12/12/pred/&t=你的大脑中没有一个小人"><i class="fab fa-hacker-news " aria-hidden="true"></i></a></li>
+</ul>
+
+    </div>
+    
+    
+      <div id="toc">
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E7%9F%A5%E8%A1%8C%E5%90%88%E4%B8%80"><span class="toc-number">1.</span> <span class="toc-text">一 &#x2F; 知行合一</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E7%BE%8E"><span class="toc-number">2.</span> <span class="toc-text">二 &#x2F; 美</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-%E6%8E%A7%E5%88%B6"><span class="toc-number">3.</span> <span class="toc-text">三 &#x2F; 控制</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-%E9%81%93"><span class="toc-number">4.</span> <span class="toc-text">四 &#x2F; 道</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94-%E6%96%AF%E5%A4%9A%E8%91%9B%E4%B8%BB%E4%B9%89"><span class="toc-number">5.</span> <span class="toc-text">五 &#x2F; 斯多葛主义</span></a></li></ol>
+      </div>
+    
+  </span>
+</div>
+
+    
+    <div class="content index py4 ">
+        
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+  <header>
+    
+    <h1 class="posttitle p-name" itemprop="name headline">
+        你的大脑中没有一个小人
+    </h1>
+
+
+
+    <div class="meta">
+      <span class="author p-author h-card" itemprop="author" itemscope itemtype="http://schema.org/Person">
+        <span class="p-name" itemprop="name">5eqn</span>
+      </span>
+      
+    <div class="postdate">
+      
+        <time datetime="2026-12-12T13:55:55.000Z" class="dt-published" itemprop="datePublished">2026-12-12</time>
+        
+      
+    </div>
+
+
+      
+
+      
+    <div class="article-tag">
+        <i class="fa-solid fa-tag"></i>
+        <a class="p-category" href="/tags/%E5%93%B2%E5%AD%A6/" rel="tag">哲学</a>, <a class="p-category" href="/tags/%E9%81%93%E5%AE%B6/" rel="tag">道家</a>
+    </div>
+
+
+    </div>
+  </header>
+  
+
+  <div class="content e-content" itemprop="articleBody">
+    <p>这个世界上，存在一种狂野的猜想：人类意识本质上是不断预测下一刻所感受到的东西。（注意不是预测所感受到的原始感官信号，而是预测主观加工之后的结果。）无意识部分负责产生行动，预测和行动作为一个控制系统被联合优化，使得结果所带来的惊讶尽可能小。意识所做的唯一事情是预测下一刻，希望的唯一的事情是最小化惊讶。</p>
+<p>这件事乍一看很不合理：考虑黑暗房间问题，如果一个人的目标是尽可能降低惊讶，那最优解应该是永远待在一个房间里面。关键在于：预测必须要基于过去的行动。把你放在一个纯粹黑暗的房间里面，给你一个出口，若你真的在这个里面能待上 24 小时，这无疑是会让你惊讶的。你会预测到自己不喜欢这个环境，因为无聊或者饿了走出这个房间，然后你真的会这样做，你的预测是准确的，因此没有任何理由去预测自己会一直待在这样的房间。</p>
+<p>直觉上，我们当然是因为无聊或者饿了本身而离开这个房间，换言之存在某种类似价值函数的东西来驱动我们的行为。一种很常见的心智模型是，大脑里像是有个小人（Homunculus），根据各种信息和价值函数去设想每种不同行动会带来什么，再决定如何行动。但本次要讨论的猜想正是区别在：不需要任何这样的实体，只需要认定人是纯粹预测架构，就能解释人的各种行为。</p>
+<h2 id="一-知行合一"><a href="#一-知行合一" class="headerlink" title="一 &#x2F; 知行合一"></a>一 &#x2F; 知行合一</h2><p>不难注意到，人每一刻所感受到的东西包括自己正在想的东西，起到一种类似于大语言模型上下文的效果。大模型已经展现了在 token 空间的纯粹预测架构就足以展现出令人震惊瘫坐的智能，推广到人所感知到的一切所构成的空间，这没有削弱大模型的能力，所以这自动解释了人类的一切写代码、做数学相关的智能。从功能论来说，人类很可能并没有比大模型多出来什么东西。</p>
+<p>所以我们注意力的重心不应该在能力。相反，我们可以讨论人没有什么能力。不难注意到，在被窝外温度为 5 度、床上有手机、并且没有特殊理由的时候，人类没有能力从被窝中出来，不论如何谴责自己，不论多么清楚地意识到不起来会毁掉自己一整天。人在这个时候会预测下一个状态保持不变，但鉴于预测器的全部输入就是上一个状态，所以会一直预测下一个状态保持不变。只需假设人脑是一个纯粹预测器，就能得到这样的推论，从而解释为什么会出现这种反直觉的现象。</p>
+<p>更有意思的是，如果认为人总是自动追求某种价值函数的最大化，反而很难解释。这样的假设下，我们必须认为那些会赖床的人是撒谎者，他们心底里认为本就不应该起床。这其实就是王阳明知行合一理论的东西，有的人声称自己知道尽孝的重要性，但实际上并没有尽孝，王阳明对此的评价是：</p>
+<blockquote>
+<p>未有知而不行者。知而不行，只是未知。</p>
+</blockquote>
+<p>如果从通俗的角度解读，看起来就像是：你们说自己知道尽孝的重要性对吧，但你们并没有这么做，那就是不知道，那就是在骗人！但我个人不倾向于如此解读，我们应把“知”和“行”视为抽象的哲学概念：</p>
+<blockquote>
+<p>行之明觉精察处，便是知；知之真切笃实处，便是行。</p>
+</blockquote>
+<p>作为主观唯心主义，阳明心学这是在说，行和知是同一意识活动的不可分割两个方面。对应到本文讨论的框架中，人类意识所做的就是预测下一刻，其中贴近现实的部分是行，侧重洞见的部分是知，但所谓“下一刻”不能被划分为独立的部分。这些都是本体论上的讨论，没有规定如果知道一件事情的好处或者重要性，就一定要做那件事情，没有任何关于价值函数的事情。阳明心学真正的意义在于，摈弃了程朱理学中“知先行后”的部分，在本体论的层面并没有一个小人或者反事实世界模型在进行各种推演之后再做出行动，知和行应该是一体的。</p>
+<h2 id="二-美"><a href="#二-美" class="headerlink" title="二 &#x2F; 美"></a>二 &#x2F; 美</h2><p>一种关于美的理论认为，信息量少、容易预测的实体能带来美感。最直接的批评是，如果这样的话，纯白的画就是世界上最美的画，因为没有任何信息量。但实际上，你会在美术馆盯着一幅纯白的画端详上若干分钟，是一件非常令人惊讶的事情，这解释了为什么纯白的画不是美的。纯白的画的信息量，在于你特意花时间看它这件事情所带来的惊讶之中。</p>
+<p>一幅美的画，首先需要让你在美术馆看它看半天这件事情不令人惊讶，这通常意味着这幅画乍一看要有一定的信息量、无法一下看懂，或者至少有某种能让你专程跑一趟去看这个东西的理由。在此基础上，拥有正确的光影、健康的比例、浑然一体的内容，会让人感到信息实际上很能压缩、很能预测，于是让人感到美感。</p>
+<p>关于人脑是纯粹预测架构的猜想，竟然能直接导出如此接近实际体验的美学理论，实在神奇。</p>
+<h2 id="三-控制"><a href="#三-控制" class="headerlink" title="三 &#x2F; 控制"></a>三 &#x2F; 控制</h2><p>有的时候，人会产生能控制其他人的感觉。比如在打羽毛球的时候，一个假的挥拍动作可以让对手跑到自己希望的地方，人不会每一次都想清楚这个逻辑，而是有一种操作对手走到某个地方的感觉。比如拳击格斗的时候，一个假的进攻动作可以让对面露怯或者漏出破绽，对于熟练者来说也不是每一次都计算怎样可以离对方最近，而是在某种我们常称为直觉、灵性或者玄学的领域操作：意识认为自己在直接控制对方产生恐惧，具体为什么在那个特定的时候做那个特定的动作能让对方产生恐惧，谁也说不清楚。</p>
+<p>我们知道上面那种感觉是幻觉，我们并不能直接控制其他人，因为只有自己能控制自己。然而神经科学认为，控制感应当是一个连续的谱系。有人做过这样的实验：受试者看不到自己右手，但通过移动右手食指，可以控制一个完全可见的模型手的食指运动。如果模型手和自己的手完全同步，受试者会同时产生拥有感和控制感。随着逐渐提高延迟，拥有感和控制感会一起连续减弱，直到不再有拥有感和控制感。这说明对自己的控制和对外界的控制没有本质的区别：如果对外界的控制出神入化，那么控制感和拥有感也会达到近似于对自己控制的水平；如果让自己看到对自身肢体的控制没有产生预期结果，控制感和拥有感也会丢失。</p>
+<p>这时，我们可以很自然地质询：控制其他人的感觉真的是幻觉吗？或者更通用地，凭什么规定自己只能直接控制自己的肉体呢？假设你只有五根手指，你会很确信你只有五根手指，即使装上一根由脑机接口控制的第六根手指也是一样，你理性一定会认为你有五根手指。但是有人做过这样的实验，受试者都能够自如地控制第六根手指，并且会对第六根手指产生拥有感和控制感。从这种角度来看，假设有一个超级厉害的羽毛球员，对对手有极其深刻的理解，能够出神入化地使用假动作让对方必定按照自己所期待的方式运动，那他控制对手和控制第六根手指应该有相似的体验。</p>
+<p>类似的情况音游人可能比较容易理解：打舞萌的主观体验，相比自己主动控制手拍击按钮来击落按键，更像是控制按键在碰到判定线的时候消失。有的时候突然发现前面漏了一个按键，手会自动以很诡异的方式摸到那个按键来判定，从而维持住那个按键应该消失的预测。这很像羽毛球拍或者筷子成为自身肢体延伸的感觉，和控制第六根手指也有相似的道理。</p>
+<p>读者有兴趣的话可以去了解贝叶斯控制论，可以从更科学的视角了解我这篇文章想传达的东西。</p>
+<h2 id="四-道"><a href="#四-道" class="headerlink" title="四 &#x2F; 道"></a>四 &#x2F; 道</h2><p>孔子看到一名男子跳到悬崖瀑布里面，以为他想轻生，于是让弟子去救他。结果男子在数百米开外游出水面，披头散发而昂首高歌。孔子对他说，我以为你是鬼，定睛一看才发现是人，你游泳是有什么<strong>道</strong>吗？男子说，并没有，我生在这里长在这里，于是命定里就可以。</p>
+<blockquote>
+<p>与齐俱入，与汩偕出，从水之道而不为私焉。</p>
+</blockquote>
+<p>讨论到道家的时候，我们无法绕开“自我”这个概念。但鉴于前面我们提到了控制论，“自我”概念和控制论有一个很有意思的结合。按照人类理性的思维惯性，凡属于自我的东西，都应当能被任意控制。但事实上，控制总是有条件的：一个超强的羽毛球员可以通过假动作控制对方做某种回应，但不能控制对方直接打假赛、睡大觉。他也只能通过假动作进行如此控制，当他正在做真动作的时候，他不能控制对方按照一种错误的方式回应。对自己的控制也是有条件的：你不能在 5 度的房间控制自己准时从被窝出来，也不能控制自己在有重要事情的时候规律作息、健康饮食，不同意的话就证明给我看。</p>
+<p>道家正是在指出，这种“自我”的概念造成了很多问题。人要获得一件事情归属于自己的感觉，总会去想证明自己能够任意控制那件事情，比如做自己想做的论文工作（并获得好的结果），如果不顺的话就认为自己失去了控制。实际上，人的控制总是有条件的，没有任何东西是自己的、是私的。人在水里面，不能控制水流在任意时刻变为任意方向，但这并不代表不能控制水流，而是可以在有漩涡的时候控制自己安全进入，遇到涌流就控制自己顺利出水。道家的原本说法很容易让人认为不鼓励人做出任何控制，但很显然如果不做控制那大概率跳进瀑布会殒命，一个能成功游泳的人一定会执行很多高超的控制技巧，主观上也有对自身状态的控制感，只是没办法控制水朝任意方向流动而已。</p>
+<p>之前在和部分人讨论的时候，我认为人对于自己的控制是幻觉，但这样说是令人困惑的。更准确的说法是，人可以在特定的时机控制特定事物达到特定状态，只是单纯分离出“自我”这一概念是不合适的。</p>
+<h2 id="五-斯多葛主义"><a href="#五-斯多葛主义" class="headerlink" title="五 &#x2F; 斯多葛主义"></a>五 &#x2F; 斯多葛主义</h2><p>斯多葛主义认为，人的大多数痛苦来源于试图控制自己无法控制的事物，这是对上面内容的一个极为精炼的概括。但斯多葛主义在实践上和道家其实有较大差别。我近期注意到，道家的很多经典意象都是在自己的领域能做到预测特别准确、游刃有余的人。不难注意到，“游刃有余”这个词正来源于《庄子》庖丁解牛的经典故事。所以我们说，道家是出世和入世结合的一门哲学，出世的部分很显然，入世则在于道家对于能够游刃有余利用规律的情况持鼓励态度。道家所在意的一些优良品质，例如“上善若水”，也是包含对具体规律的应用，描述人在特定危险场景下转圜而不受伤的能力，而不是在说人善良到一定程度可以物理意义上刀枪不入，所以道家可以是入世的。</p>
+<p>斯多葛主义的不同之处在于，它会一刀切认为外部事物都是本质上无法控制的，只有内心城堡内的东西是可以控制的。这也导致了斯多葛主义对外部世界态度的一个直接差异，它对于一个人在外部世界应当如何表现是高度模板化的，应当做好世界公民、履行角色义务，但又对此不动心，真正的重点在于内在品德的修养。换言之，道家允许你跳到危险的瀑布里面游泳，也允许你不这样做，只要游刃有余就都是好的；斯多葛主义则要求你必须进行内心城堡的建设、内在品德的修养。</p>
+<p>从这种角度来说，我认为道家更接近本质：道家认为你不能无条件控制事情，需要根据实际规律来具体判断；斯多葛主义认为你本质上无法控制外部的事情，所以要你建立自己的内心城堡。我博客首页放置了“与齐俱入，与汩偕出”这样一句话，也能表达我对入世的态度。</p>
+
+  </div>
+</article>
+
+
+    <div class="blog-post-comments">
+        <div id="utterances_thread">
+            <noscript>加载评论需要在浏览器启用 JavaScript 脚本支持。</noscript>
+        </div>
+    </div>
+
+
+        
+          <div id="footer-post-container">
+  <div id="footer-post">
+
+    <div id="nav-footer" style="display: none">
+      <ul>
+        
+          <li><a href="/">首页</a></li>
+        
+          <li><a href="/tags/">标签</a></li>
+        
+          <li><a href="/about/">关于</a></li>
+        
+          <li><a href="/archives/">归档</a></li>
+        
+          <li><a href="/friend/">友链</a></li>
+        
+          <li><a target="_blank" rel="noopener" href="https://github.com/5eqn">项目</a></li>
+        
+      </ul>
+    </div>
+
+    
+    
+      <div id="toc-footer" style="display: none">
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E7%9F%A5%E8%A1%8C%E5%90%88%E4%B8%80"><span class="toc-number">1.</span> <span class="toc-text">一 &#x2F; 知行合一</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E7%BE%8E"><span class="toc-number">2.</span> <span class="toc-text">二 &#x2F; 美</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-%E6%8E%A7%E5%88%B6"><span class="toc-number">3.</span> <span class="toc-text">三 &#x2F; 控制</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-%E9%81%93"><span class="toc-number">4.</span> <span class="toc-text">四 &#x2F; 道</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94-%E6%96%AF%E5%A4%9A%E8%91%9B%E4%B8%BB%E4%B9%89"><span class="toc-number">5.</span> <span class="toc-text">五 &#x2F; 斯多葛主义</span></a></li></ol>
+      </div>
+    
+
+    <div id="share-footer" style="display: none">
+      <ul>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://5eqn.vercel.app/2026/12/12/pred/"><i class="fab fa-facebook fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://5eqn.vercel.app/2026/12/12/pred/&text=你的大脑中没有一个小人"><i class="fab fa-twitter fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://5eqn.vercel.app/2026/12/12/pred/&title=你的大脑中没有一个小人"><i class="fab fa-linkedin fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://5eqn.vercel.app/2026/12/12/pred/&is_video=false&description=你的大脑中没有一个小人"><i class="fab fa-pinterest fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" href="mailto:?subject=你的大脑中没有一个小人&body=Check out this article: https://5eqn.vercel.app/2026/12/12/pred/"><i class="fa-solid fa-envelope fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://5eqn.vercel.app/2026/12/12/pred/&title=你的大脑中没有一个小人"><i class="fab fa-get-pocket fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://5eqn.vercel.app/2026/12/12/pred/&title=你的大脑中没有一个小人"><i class="fab fa-reddit fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://5eqn.vercel.app/2026/12/12/pred/&title=你的大脑中没有一个小人"><i class="fab fa-stumbleupon fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://5eqn.vercel.app/2026/12/12/pred/&title=你的大脑中没有一个小人"><i class="fab fa-digg fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://5eqn.vercel.app/2026/12/12/pred/&name=你的大脑中没有一个小人&description="><i class="fab fa-tumblr fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://news.ycombinator.com/submitlink?u=https://5eqn.vercel.app/2026/12/12/pred/&t=你的大脑中没有一个小人"><i class="fab fa-hacker-news fa-lg" aria-hidden="true"></i></a></li>
+</ul>
+
+    </div>
+
+    <div id="actions-footer">
+        <a id="menu" class="icon" href="#" onclick="$('#nav-footer').toggle();return false;"><i class="fa-solid fa-bars fa-lg" aria-hidden="true"></i> 菜单</a>
+        
+          <a id="toc" class="icon" href="#" onclick="$('#toc-footer').toggle();return false;"><i class="fa-solid fa-list fa-lg" aria-hidden="true"></i> 目录</a>
+        
+        <a id="share" class="icon" href="#" onclick="$('#share-footer').toggle();return false;"><i class="fa-solid fa-share-alt fa-lg" aria-hidden="true"></i> 分享</a>
+        <a id="top" style="display:none" class="icon" href="#" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');"><i class="fa-solid fa-chevron-up fa-lg" aria-hidden="true"></i> 返回顶部</a>
+    </div>
+
+  </div>
+</div>
+
+        
+        <footer id="footer">
+  <div class="footer-left">
+    Copyright &copy;
+    
+    
+    2023-2026
+    5eqn
+  </div>
+  <div class="footer-right">
+    <nav>
+      <ul>
+        <!--
+       --><li><a href="/">首页</a></li><!--
+     --><!--
+       --><li><a href="/tags/">标签</a></li><!--
+     --><!--
+       --><li><a href="/about/">关于</a></li><!--
+     --><!--
+       --><li><a href="/archives/">归档</a></li><!--
+     --><!--
+       --><li><a href="/friend/">友链</a></li><!--
+     --><!--
+       --><li><a target="_blank" rel="noopener" href="https://github.com/5eqn">项目</a></li><!--
+     -->
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+    </div>
+    <!-- styles -->
+
+
+
+  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'"/>
+
+
+    <!-- jquery -->
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" crossorigin="anonymous"></script>
+
+
+
+
+<!-- clipboard -->
+
+  
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.7/clipboard.min.js" crossorigin="anonymous"></script>
+  
+  <script type="text/javascript">
+  $(function() {
+    // copy-btn HTML
+    var btn = "<span class=\"btn-copy tooltipped tooltipped-sw\" aria-label=\"复制到粘贴板！\">";
+    btn += '<i class="fa-regular fa-clone"></i>';
+    btn += '</span>';
+    // mount it!
+    $(".highlight table").before(btn);
+    var clip = new ClipboardJS('.btn-copy', {
+      text: function(trigger) {
+        return Array.from(trigger.nextElementSibling.querySelectorAll('.code')).reduce((str,it)=>str+it.innerText+'\n','')
+      }
+    });
+    clip.on('success', function(e) {
+      e.trigger.setAttribute('aria-label', "复制成功！");
+      e.clearSelection();
+    })
+  })
+  </script>
+
+
+<script src="/js/main.js"></script>
+
+<!-- search -->
+
+<!-- Baidu Analytics -->
+
+<!-- Cloudflare Analytics -->
+
+<!-- Disqus Comments -->
+
+<!-- utterances Comments -->
+
+    <script type="text/javascript">
+      var utterances_repo = '5eqn/my-cn-blog';
+      var utterances_issue_term = 'pathname';
+      var utterances_label = 'utteranc';
+      var utterances_theme = 'github-light';
+
+      (function(){
+          var script = document.createElement('script');
+
+          script.src = 'https://utteranc.es/client.js';
+          script.setAttribute('repo', utterances_repo);
+          script.setAttribute('issue-term', 'pathname');
+          script.setAttribute('label', utterances_label);
+          script.setAttribute('theme', utterances_theme);
+          script.setAttribute('crossorigin', 'anonymous');
+          script.async = true;
+          (document.getElementById('utterances_thread')).appendChild(script);
+      }());
+  </script>
+
+</body>
+</html>
